@@ -1,262 +1,332 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#075c42">
-  <meta name="description" content="INFAS ACADEMY - Plateforme gratuite de formation et de préparation aux concours.">
-  <title>INFAS ACADEMY</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="INFAS ACADEMY, plateforme éducative gratuite pour apprendre, réviser et préparer les concours et formations dans le domaine de la santé.">
+<title>INFAS ACADEMY - Accueil</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+<style>
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
 
-    body {
-      background: #f5f8f6;
-      color: #172c24;
-    }
+html{
+ scroll-behavior:smooth;
+}
 
-    header {
-      background: #075c42;
-      color: white;
-      padding: 18px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+body{
+ font-family:Arial,sans-serif;
+ background:#f5f8f6;
+ color:#17352a;
+}
 
-    .logo {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
+header{
+ background:#075b3b;
+ color:white;
+ padding:15px 7%;
+ border-bottom:2px solid #ed941e;
+}
 
-    .logo span {
-      color: #ffad35;
-    }
+.logo{
+ font-size:18px;
+ font-weight:bold;
+}
 
-    .hero {
-      min-height: 570px;
-      padding: 90px 8%;
-      display: flex;
-      align-items: center;
-      background: linear-gradient(135deg, #075c42, #063b30);
-      color: white;
-    }
+.logo span{
+ color:#ed941e;
+}
 
-    .hero-content {
-      max-width: 700px;
-    }
+.hero{
+ background:linear-gradient(120deg,#064b34,#08704a);
+ color:white;
+ padding:85px 8%;
+ min-height:400px;
+ display:flex;
+ align-items:center;
+}
 
-    .tag {
-      color: #ffb443;
-      font-weight: bold;
-      margin-bottom: 20px;
-      letter-spacing: 2px;
-    }
+.hero-content{
+ max-width:750px;
+}
 
-    h1 {
-      font-size: clamp(36px, 7vw, 64px);
-      line-height: 1.12;
-      margin-bottom: 22px;
-    }
+.subtitle{
+ color:#ffc15a;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:2px;
+ margin-bottom:20px;
+}
 
-    h1 span {
-      color: #ffb443;
-    }
+.hero h1{
+ font-size:clamp(30px,5vw,46px);
+ line-height:1.2;
+ margin-bottom:20px;
+}
 
-    .hero p {
-      font-size: 18px;
-      line-height: 1.7;
-      color: #e0eee8;
-      margin-bottom: 30px;
-    }
+.hero h1 span{
+ color:#ffb33d;
+}
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
+.hero p{
+ line-height:1.8;
+ font-size:15px;
+ color:#e3eee8;
+ max-width:650px;
+ margin-bottom:28px;
+}
 
-    .btn {
-      padding: 15px 24px;
-      border-radius: 8px;
-      font-weight: bold;
-      text-decoration: none;
-      display: inline-block;
-      border: 2px solid #ffad35;
-    }
+.buttons{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+}
 
-    .primary {
-      background: #ffad35;
-      color: #173326;
-    }
+.btn{
+ display:inline-block;
+ padding:13px 19px;
+ border-radius:8px;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:14px;
+}
 
-    .secondary {
-      color: white;
-    }
+.primary{
+ background:#ffad32;
+ color:#17352a;
+}
 
-    .features {
-      padding: 65px 7%;
-      text-align: center;
-    }
+.secondary{
+ border:1px solid #ffbd54;
+ color:white;
+}
 
-    .features h2 {
-      font-size: 30px;
-      margin-bottom: 12px;
-      color: #075c42;
-    }
+.btn:hover{
+ opacity:.85;
+}
 
-    .features > p {
-      color: #64746b;
-      margin-bottom: 35px;
-    }
+section{
+ padding:55px 7%;
+}
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 20px;
-      max-width: 1050px;
-      margin: auto;
-    }
+.section-title{
+ text-align:center;
+ margin-bottom:30px;
+}
 
-    .card {
-      background: white;
-      padding: 28px 20px;
-      border-radius: 14px;
-      box-shadow: 0 5px 22px #0000000c;
-      text-align: left;
-      border: 1px solid #e6eee9;
-    }
+.section-title h2{
+ color:#075b3b;
+ font-size:25px;
+ margin-bottom:10px;
+}
 
-    .card .icon {
-      font-size: 32px;
-      margin-bottom: 15px;
-    }
+.section-title p{
+ color:#718078;
+ font-size:14px;
+}
 
-    .card h3 {
-      color: #075c42;
-      margin-bottom: 10px;
-    }
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:16px;
+}
 
-    .card p {
-      color: #66756d;
-      line-height: 1.6;
-    }
+.card{
+ background:white;
+ padding:22px;
+ border-radius:13px;
+ box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
 
-    footer {
-      background: #063b30;
-      color: white;
-      text-align: center;
-      padding: 28px 15px;
-      line-height: 1.8;
-    }
+.card .icon{
+ font-size:25px;
+ margin-bottom:12px;
+}
 
-    footer span {
-      color: #ffad35;
-    }
+.card h3{
+ color:#075b3b;
+ font-size:17px;
+ margin-bottom:10px;
+}
 
-    @media (max-width: 600px) {
-      .hero {
-        min-height: 520px;
-        padding: 65px 7%;
-      }
+.card p{
+ color:#718078;
+ font-size:14px;
+ line-height:1.7;
+}
 
-      .hero p {
-        font-size: 16px;
-      }
+.about{
+ text-align:center;
+ padding:65px 8%;
+}
 
-      .features {
-        padding: 50px 6%;
-      }
-    }
-  </style>
+.about h2{
+ color:#075b3b;
+ margin-bottom:15px;
+}
+
+.about p{
+ color:#718078;
+ line-height:1.8;
+ font-size:14px;
+}
+
+footer{
+ background:#064b34;
+ color:white;
+ text-align:center;
+ padding:28px 15px;
+ font-size:13px;
+ line-height:2;
+}
+
+footer span{
+ color:#ffb33d;
+}
+
+@media(max-width:600px){
+ .hero{
+  padding:65px 8%;
+  min-height:400px;
+ }
+
+ section{
+  padding:45px 7%;
+ }
+
+ .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+
+ .card{
+  padding:16px;
+ }
+
+ .card h3{
+  font-size:15px;
+ }
+
+ .card p{
+  font-size:12px;
+ }
+}
+
+@media(max-width:360px){
+ .grid{
+  grid-template-columns:1fr;
+ }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">INFAS <span>ACADEMY</span></div>
-  </header>
+<header>
+ <div class="logo">
+  INFAS <span>ACADEMY</span>
+ </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <div class="tag">APPRENDRE • PROGRESSER • RÉUSSIR</div>
+<main>
 
-        <h1>
-          Construis ton avenir avec
-          <span>INFAS ACADEMY</span>
-        </h1>
+<section class="hero">
+ <div class="hero-content">
 
-        <p>
-          Une plateforme éducative gratuite pour apprendre,
-          réviser, s'entraîner et préparer ton avenir
-          dans le domaine de la santé.
-        </p>
+  <div class="subtitle">
+   APPRENDRE • PROGRESSER • RÉUSSIR
+  </div>
 
-        <div class="actions">
-          <a href="#formations" class="btn primary">
-            Découvrir la plateforme
-          </a>
+  <h1>
+   Construis ton avenir avec
+   <span>INFAS ACADEMY</span>
+  </h1>
 
-          <a href="#apropos" class="btn secondary">
-            En savoir plus
-          </a>
-        </div>
-      </div>
-    </section>
+  <p>
+   Une plateforme éducative gratuite pour apprendre,
+   réviser, s'entraîner et préparer ton avenir dans
+   le domaine de la santé.
+  </p>
 
-    <section class="features" id="formations">
-      <h2>Un espace pour apprendre</h2>
-      <p>Les outils essentiels pour progresser à ton rythme.</p>
+  <div class="buttons">
+   <a href="auth.html" class="btn primary">
+    Découvrir la plateforme
+   </a>
 
-      <div class="cards">
-        <article class="card">
-          <div class="icon">📚</div>
-          <h3>Formations</h3>
-          <p>Des cours organisés par matière et par filière.</p>
-        </article>
+   <a href="#apropos" class="btn secondary">
+    En savoir plus
+   </a>
+  </div>
 
-        <article class="card">
-          <div class="icon">📝</div>
-          <h3>Entraînements</h3>
-          <p>Des QCM, QCD, vrai ou faux et textes à trous.</p>
-        </article>
+ </div>
+</section>
 
-        <article class="card">
-          <div class="icon">📄</div>
-          <h3>Documents PDF</h3>
-          <p>Des cours, fiches et annales à consulter.</p>
-        </article>
+<section id="formations">
 
-        <article class="card">
-          <div class="icon">📊</div>
-          <h3>Progression</h3>
-          <p>Un suivi de tes résultats et de tes progrès.</p>
-        </article>
-      </div>
-    </section>
+ <div class="section-title">
+  <h2>Un espace pour apprendre</h2>
+  <p>Les outils essentiels pour progresser à ton rythme.</p>
+ </div>
 
-    <section class="features" id="apropos">
-      <h2>Une plateforme gratuite pour tous</h2>
-      <p>
-        INFAS ACADEMY a pour ambition de rendre
-        l'apprentissage accessible au plus grand nombre.
-      </p>
-    </section>
-  </main>
+ <div class="grid">
 
-  <footer>
-    <p><strong>INFAS <span>ACADEMY</span></strong></p>
-    <p>Apprendre aujourd'hui, réussir demain.</p>
-    <p>Fondateur : Kouadio Assandé Stanislas</p>
-    <p>© 2026 INFAS ACADEMY - Tous droits réservés.</p>
-  </footer>
+  <article class="card">
+   <div class="icon">📚</div>
+   <h3>Formations</h3>
+   <p>
+    Des cours organisés par matière et par filière.
+   </p>
+  </article>
+
+  <article class="card">
+   <div class="icon">📝</div>
+   <h3>Entraînements</h3>
+   <p>
+    Des QCM, QCD, vrai ou faux et textes à trous.
+   </p>
+  </article>
+
+  <article class="card">
+   <div class="icon">📄</div>
+   <h3>Documents PDF</h3>
+   <p>
+    Des cours, fiches et annales à consulter.
+   </p>
+  </article>
+
+  <article class="card">
+   <div class="icon">📊</div>
+   <h3>Progression</h3>
+   <p>
+    Un suivi de tes résultats et de tes progrès.
+   </p>
+  </article>
+
+ </div>
+</section>
+
+<section class="about" id="apropos">
+ <h2>Une plateforme gratuite pour tous</h2>
+
+ <p>
+  INFAS ACADEMY a pour ambition de rendre
+  l'apprentissage accessible au plus grand nombre.
+ </p>
+</section>
+
+</main>
+
+<footer>
+ <strong>INFAS <span>ACADEMY</span></strong>
+ <br>
+ Apprendre aujourd'hui, réussir demain.
+ <br>
+ Fondateur : Kouadio Assandé Stanislas
+ <br>
+ © 2026 INFAS ACADEMY - Tous droits réservés.
+</footer>
 
 </body>
 </html>
