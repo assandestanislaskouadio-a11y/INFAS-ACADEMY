@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075c42">
+  <title>Mon profil - INFAS ACADEMY</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f3f7f4; color: #19392b; padding: 25px 15px; }
+    header { text-align: center; margin: 15px 0 30px; }
+    header h1 { color: #075c42; font-size: 25px; }
+    header span { color: #f39a24; }
+    header p { color: #78857e; font-size: 13px; margin-top: 8px; }
+    .container { max-width: 600px; margin: auto; background: white; padding: 28px 22px; border-radius: 16px; box-shadow: 0 5px 25px #0000000c; }
+    h2 { font-size: 22px; margin-bottom: 8px; }
+    .intro { color: #78857e; font-size: 14px; line-height: 1.5; margin-bottom: 25px; }
+    .field { margin-bottom: 18px; }
+    label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: bold; }
+    input, select, textarea { width: 100%; padding: 13px; border: 1px solid #dce6df; border-radius: 8px; font-size: 14px; background: white; }
+    textarea { min-height: 95px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #075c42; }
+    .section { color: #075c42; font-weight: bold; margin: 25px 0 15px; border-bottom: 1px solid #e6eee9; padding-bottom: 10px; }
+    .hidden { display: none; }
+    button { width: 100%; padding: 15px; background: #075c42; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; margin-top: 10px; }
+    #message { text-align: center; color: #075c42; font-size: 13px; margin-top: 15px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>INFAS <span>ACADEMY</span></h1>
+    <p>Complète ton profil pour personnaliser ton expérience.</p>
+  </header>
+
+  <main class="container">
+    <h2>Mon profil</h2>
+    <p class="intro">Renseigne les informations correspondant à ton parcours.</p>
+
+    <form id="profileForm">
+      <div class="section">Informations personnelles</div>
+
+      <div class="field">
+        <label for="lastName">Nom</label>
+        <input id="lastName" type="text" required placeholder="Ton nom">
+      </div>
+
+      <div class="field">
+        <label for="firstName">Prénom</label>
+        <input id="firstName" type="text" required placeholder="Ton prénom">
+      </div>
+
+      <div class="field">
+        <label for="role">Mon profil</label>
+        <select id="role" required>
+          <option value="">Choisir un profil</option>
+          <option>Candidat</option>
+          <option>Étudiant</option>
+          <option>Professionnel de santé</option>
+          <option>Enseignant</option>
+          <option>Particulier</option>
+        </select>
+      </div>
+
+      <div id="candidateFields" class="hidden">
+        <div class="section">Informations du candidat</div>
+        <div class="field">
+          <label for="series">Série du baccalauréat</label>
+          <select id="series">
+            <option value="">Choisir une série</option>
+            <option>A</option><option>C</option><option>D</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="candidateTrack">Filière INFAS choisie</label>
+          <input id="candidateTrack" type="text" placeholder="Filière souhaitée">
+        </div>
+      </div>
+
+      <div id="studentFields" class="hidden">
+        <div class="section">Informations de l'étudiant</div>
+        <div class="field">
+          <label for="studentTrack">Filière</label>
+          <input id="studentTrack" type="text" placeholder="Ta filière">
+        </div>
+        <div class="field">
+          <label for="studyYear">Année d'étude</label>
+          <select id="studyYear">
+            <option value="">Choisir</option>
+            <option>1ère année</option>
+            <option>2ème année</option>
+            <option>3ème année</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="institution">Établissement</label>
+          <input id="institution" type="text" placeholder="Nom de l'établissement">
+        </div>
+      </div>
+
+      <div id="healthFields" class="hidden">
+        <div class="section">Professionnel de santé</div>
+        <div class="field">
+          <label for="profession">Profession</label>
+          <input id="profession" type="text" placeholder="Ta profession">
+        </div>
+        <div class="field">
+          <label for="specialty">Spécialité</label>
+          <input id="specialty" type="text" placeholder="Ta spécialité">
+        </div>
+        <div class="field">
+          <label for="healthInstitution">Établissement</label>
+          <input id="healthInstitution" type="text" placeholder="Ton établissement">
+        </div>
+      </div>
+
+      <div id="teacherFields" class="hidden">
+        <div class="section">Informations de l'enseignant</div>
+        <div class="field">
+          <label for="subjects">Matières enseignées</label>
+          <input id="subjects" type="text" placeholder="Tes matières">
+        </div>
+        <div class="field">
+          <label for="teacherSpecialty">Spécialité</label>
+          <input id="teacherSpecialty" type="text" placeholder="Ta spécialité">
+        </div>
+      </div>
+
+      <div id="privateFields" class="hidden">
+        <div class="section">Informations personnelles</div>
+        <div class="field">
+          <label for="interests">Centres d'intérêt</label>
+          <textarea id="interests" placeholder="Tes centres d'intérêt"></textarea>
+        </div>
+      </div>
+
+      <div class="section">À propos de moi</div>
+      <div class="field">
+        <label for="bio">Biographie</label>
+        <textarea id="bio" placeholder="Présente-toi en quelques lignes"></textarea>
+      </div>
+
+      <button type="submit">Enregistrer mon profil</button>
+      <p id="message"></p>
+    </form>
+  </main>
+
+  <script>
+    const role = document.getElementById("role");
+
+    const sections = {
+      "Candidat": "candidateFields",
+      "Étudiant": "studentFields",
+      "Professionnel de santé": "healthFields",
+      "Enseignant": "teacherFields",
+      "Particulier": "privateFields"
+    };
+
+    role.addEventListener("change", () => {
+      Object.values(sections).forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+
+      const selected = sections[role.value];
+      if (selected) {
+        document.getElementById(selected).classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("profileForm").addEventListener("submit", event => {
+      event.preventDefault();
+      document.getElementById("message").textContent =
+        "Ton formulaire est prêt. L'enregistrement sécurisé sera activé avec la base de données.";
+    });
+  </script>
+</body>
+</html>
