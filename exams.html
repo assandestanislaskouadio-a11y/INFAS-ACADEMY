@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examens blancs - INFAS ACADEMY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7f5;color:#17352a}
+header{background:#075b3b;color:white;padding:22px 18px}
+header a{color:white;text-decoration:none}
+main{max-width:950px;margin:auto;padding:22px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:14px;border:1px solid #e0eae4}
+.card h2{color:#075b3b;font-size:19px}
+.card p{color:#53665c;line-height:1.5}
+.tag{display:inline-block;background:#e5f3eb;color:#075b3b;padding:6px 10px;border-radius:20px;font-size:12px}
+button{background:#075b3b;color:white;border:0;padding:11px 15px;border-radius:8px;font-size:14px}
+.notice{background:#fff5df;border-left:4px solid #ed941e;padding:14px;border-radius:8px;margin:20px 0}
+footer{text-align:center;padding:25px;color:#718078}
+</style>
+</head>
+<body>
+<header>
+<a href="dashboard.html">← Retour au tableau de bord</a>
+<h1>Examens blancs</h1>
+<p>Prépare-toi aux concours grâce aux simulations.</p>
+</header>
+
+<main>
+<h2>Choisis ton examen</h2>
+<p>Entraîne-toi dans des conditions proches d'une épreuve.</p>
+
+<div class="grid">
+<article class="card">
+<span class="tag">Entraînement</span>
+<h2>Examen de pratique</h2>
+<p>Découvre un examen pour évaluer tes connaissances.</p>
+<button onclick="message()">Commencer</button>
+</article>
+
+<article class="card">
+<span class="tag">Chronométré</span>
+<h2>Examen avec temps limité</h2>
+<p>Entraîne-toi à gérer ton temps pendant une épreuve.</p>
+<button onclick="message()">Commencer</button>
+</article>
+
+<article class="card">
+<span class="tag">Par filière</span>
+<h2>Examen par filière</h2>
+<p>Choisis une filière pour cibler tes révisions.</p>
+<button onclick="message()">Choisir</button>
+</article>
+
+<article class="card">
+<span class="tag">Personnalisé</span>
+<h2>Examen personnalisé</h2>
+<p>Prépare une simulation selon tes besoins.</p>
+<button onclick="message()">Configurer</button>
+</article>
+</div>
+
+<div class="notice">
+<strong>Après chaque examen :</strong>
+<p>Tu pourras consulter ton score, les bonnes réponses, les explications et ton historique.</p>
+</div>
+
+<p style="color:#718078">
+Cette page est une maquette. Les examens interactifs, le chronomètre et les corrections seront développés ultérieurement.
+</p>
+</main>
+
+<footer>© 2026 INFAS ACADEMY</footer>
+
+<script>
+function message(){
+ alert("Les examens interactifs seront disponibles après leur développement.");
+}
+</script>
+</body>
+</html>
