@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075c42">
+  <meta name="description" content="INFAS ACADEMY - Plateforme gratuite de formation et de préparation aux concours.">
+  <title>INFAS ACADEMY</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f8f6;
+      color: #172c24;
+    }
+
+    header {
+      background: #075c42;
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #ffad35;
+    }
+
+    .hero {
+      min-height: 570px;
+      padding: 90px 8%;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #075c42, #063b30);
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .tag {
+      color: #ffb443;
+      font-weight: bold;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 7vw, 64px);
+      line-height: 1.12;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: #ffb443;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #e0eee8;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      padding: 15px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      border: 2px solid #ffad35;
+    }
+
+    .primary {
+      background: #ffad35;
+      color: #173326;
+    }
+
+    .secondary {
+      color: white;
+    }
+
+    .features {
+      padding: 65px 7%;
+      text-align: center;
+    }
+
+    .features h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+      color: #075c42;
+    }
+
+    .features > p {
+      color: #64746b;
+      margin-bottom: 35px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 28px 20px;
+      border-radius: 14px;
+      box-shadow: 0 5px 22px #0000000c;
+      text-align: left;
+      border: 1px solid #e6eee9;
+    }
+
+    .card .icon {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      color: #075c42;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #66756d;
+      line-height: 1.6;
+    }
+
+    footer {
+      background: #063b30;
+      color: white;
+      text-align: center;
+      padding: 28px 15px;
+      line-height: 1.8;
+    }
+
+    footer span {
+      color: #ffad35;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 520px;
+        padding: 65px 7%;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .features {
+        padding: 50px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">INFAS <span>ACADEMY</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="tag">APPRENDRE • PROGRESSER • RÉUSSIR</div>
+
+        <h1>
+          Construis ton avenir avec
+          <span>INFAS ACADEMY</span>
+        </h1>
+
+        <p>
+          Une plateforme éducative gratuite pour apprendre,
+          réviser, s'entraîner et préparer ton avenir
+          dans le domaine de la santé.
+        </p>
+
+        <div class="actions">
+          <a href="#formations" class="btn primary">
+            Découvrir la plateforme
+          </a>
+
+          <a href="#apropos" class="btn secondary">
+            En savoir plus
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="formations">
+      <h2>Un espace pour apprendre</h2>
+      <p>Les outils essentiels pour progresser à ton rythme.</p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon">📚</div>
+          <h3>Formations</h3>
+          <p>Des cours organisés par matière et par filière.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">📝</div>
+          <h3>Entraînements</h3>
+          <p>Des QCM, QCD, vrai ou faux et textes à trous.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">📄</div>
+          <h3>Documents PDF</h3>
+          <p>Des cours, fiches et annales à consulter.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">📊</div>
+          <h3>Progression</h3>
+          <p>Un suivi de tes résultats et de tes progrès.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="features" id="apropos">
+      <h2>Une plateforme gratuite pour tous</h2>
+      <p>
+        INFAS ACADEMY a pour ambition de rendre
+        l'apprentissage accessible au plus grand nombre.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>INFAS <span>ACADEMY</span></strong></p>
+    <p>Apprendre aujourd'hui, réussir demain.</p>
+    <p>Fondateur : Kouadio Assandé Stanislas</p>
+    <p>© 2026 INFAS ACADEMY - Tous droits réservés.</p>
+  </footer>
+
+</body>
+</html>
