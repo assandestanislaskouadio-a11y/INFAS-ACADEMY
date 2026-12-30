@@ -4,79 +4,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exercices - INFAS ACADEMY</title>
+<meta name="theme-color" content="#075b3b">
+<title>Exercices | INFAS ACADEMY</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7f5;color:#17352a}
-header{background:#075b3b;color:white;padding:22px 18px}
-header a{color:white;text-decoration:none}
-main{max-width:950px;margin:auto;padding:22px 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:white;padding:20px;border-radius:14px;border:1px solid #e0eae4}
-.card h2{color:#075b3b;font-size:19px}
-.card p{color:#53665c;line-height:1.5}
-.tag{display:inline-block;background:#e5f3eb;color:#075b3b;padding:6px 10px;border-radius:20px;font-size:12px}
-button{background:#075b3b;color:white;border:0;padding:11px 16px;border-radius:9px;font-size:14px}
-.notice{background:#fff5df;border-left:4px solid #ed941e;padding:14px;border-radius:8px;margin:20px 0}
-footer{text-align:center;padding:25px;color:#718078}
+:root{--green:#075b3b;--orange:#ed941e;--bg:#f3f7f5;--text:#17352a}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(120deg,#06452f,#08764b);color:white;padding:25px 5%}
+header a{color:white;text-decoration:none;font-size:14px}
+header h1{margin:22px 0 8px;font-size:clamp(25px,4vw,36px)}
+header p{margin:0;color:#e1f2e8}
+main{max-width:1150px;margin:auto;padding:28px 18px 45px}
+.intro{margin-bottom:22px}
+.intro p{color:#63746b;line-height:1.6}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.filters button{border:1px solid #d5e5dc;background:white;color:var(--green);padding:10px 15px;border-radius:22px;cursor:pointer}
+.filters button.active,.filters button:hover{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:white;padding:21px;border:1px solid #e2ebe5;border-radius:19px;box-shadow:0 7px 22px #153b2910;transition:transform .25s,box-shadow .25s;animation:appear .5s ease both}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 27px #153b2920}
+.card[hidden]{display:none}
+.tag{display:inline-block;background:#e5f3eb;color:var(--green);padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.card h2{font-size:18px;line-height:1.35;color:var(--green)}
+.card p{font-size:14px;line-height:1.6;color:#65756b;min-height:65px}
+.card button{background:var(--green);color:white;border:0;border-radius:10px;padding:11px 15px;cursor:pointer;width:100%;font-weight:bold}
+.card button:hover{background:#06452f}
+.notice{background:#fff5df;border-left:4px solid var(--orange);padding:17px;border-radius:10px;margin-top:25px;line-height:1.6}
+.info{font-size:13px;color:#718078;margin-top:25px;line-height:1.6}
+footer{text-align:center;padding:25px;color:#718078;font-size:13px}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:15px}.card h2{font-size:16px}.card p{font-size:13px}}
+@media(max-width:350px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+
 <header>
 <a href="dashboard.html">← Retour au tableau de bord</a>
 <h1>Espace exercices</h1>
-<p>Entraîne-toi et vérifie tes connaissances.</p>
+<p>Apprends, entraîne-toi et progresse à ton rythme.</p>
 </header>
 
 <main>
+<section class="intro">
 <h2>Choisis ton type d'exercice</h2>
+<p>Découvre les différents formats d'entraînement proposés par INFAS ACADEMY.</p>
+</section>
 
-<div class="grid">
-<article class="card">
+<div class="filters" aria-label="Filtres des exercices">
+<button class="active" data-filter="all">Tout</button>
+<button data-filter="infas">Préparation INFAS</button>
+<button data-filter="sante">Santé</button>
+<button data-filter="sciences">Sciences</button>
+<button data-filter="informatique">Informatique</button>
+</div>
+
+<section class="grid" id="exerciseGrid">
+
+<article class="card" data-category="infas">
 <span class="tag">QCM</span>
 <h2>Question à choix multiple</h2>
 <p>Choisis une seule bonne réponse parmi quatre propositions.</p>
 <button onclick="message()">Découvrir</button>
 </article>
 
-<article class="card">
+<article class="card" data-category="infas">
 <span class="tag">QCD</span>
-<h2>Question à choix double ou multiple</h2>
+<h2>Question à choix multiples</h2>
 <p>Sélectionne deux réponses ou plusieurs réponses selon la question.</p>
 <button onclick="message()">Découvrir</button>
 </article>
 
-<article class="card">
+<article class="card" data-category="sante">
 <span class="tag">Vrai ou Faux</span>
-<h2>Vrai ou Faux</h2>
-<p>Indique si chaque affirmation est vraie ou fausse.</p>
+<h2>Évaluation des connaissances</h2>
+<p>Détermine si les différentes affirmations sont vraies ou fausses.</p>
 <button onclick="message()">Découvrir</button>
 </article>
 
-<article class="card">
+<article class="card" data-category="sciences">
 <span class="tag">Texte à trous</span>
 <h2>Compléter les phrases</h2>
-<p>Complète les phrases avec les mots ou expressions appropriés.</p>
+<p>Retrouve les mots ou expressions qui complètent les phrases.</p>
 <button onclick="message()">Découvrir</button>
 </article>
-</div>
+
+<article class="card" data-category="infas">
+<span class="tag">Entraînement</span>
+<h2>Révision générale INFAS</h2>
+<p>Une préparation progressive autour des connaissances générales.</p>
+<button onclick="message()">Découvrir</button>
+</article>
+
+<article class="card" data-category="informatique">
+<span class="tag">Informatique</span>
+<h2>Exercices informatiques</h2>
+<p>Entraîne-toi sur les notions de programmation et de numérique.</p>
+<button onclick="message()">Découvrir</button>
+</article>
+
+<article class="card" data-category="sante">
+<span class="tag">Santé</span>
+<h2>Notions de santé</h2>
+<p>Révise les notions fondamentales liées aux sciences de la santé.</p>
+<button onclick="message()">Découvrir</button>
+</article>
+
+<article class="card" data-category="sciences">
+<span class="tag">Sciences</span>
+<h2>Sciences fondamentales</h2>
+<p>Teste tes connaissances en biologie, physique et autres sciences.</p>
+<button onclick="message()">Découvrir</button>
+</article>
+
+</section>
 
 <div class="notice">
-<strong>Barème prévu :</strong>
+<strong>Barème prévu des évaluations :</strong>
 <p>Bonne réponse : +1 point</p>
 <p>Mauvaise réponse : -1 point</p>
 <p>Question sans réponse : 0 point</p>
 </div>
 
-<p style="color:#718078">Cette page est une maquette. Les exercices interactifs, corrections et calculs de scores seront développés dans une prochaine étape.</p>
+<p class="info">Cette interface est une maquette visuelle. Les questionnaires, corrections automatiques et calculs de scores seront connectés lors du développement fonctionnel.</p>
 </main>
 
-<footer>© 2026 INFAS ACADEMY</footer>
+<footer>© 2026 INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.</footer>
 
 <script>
 function message(){
  alert("Les exercices interactifs seront disponibles après leur développement.");
 }
+
+const filterButtons=document.querySelectorAll(".filters button");
+const cards=document.querySelectorAll(".card");
+
+filterButtons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  filterButtons.forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");
+
+  const filter=button.dataset.filter;
+
+  cards.forEach(card=>{
+   card.hidden=filter!=="all" && card.dataset.category!==filter;
+  });
+ });
+});
 </script>
 </body>
 </html>
