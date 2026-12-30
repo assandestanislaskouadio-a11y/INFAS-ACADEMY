@@ -3,47 +3,52 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075b3b">
 <title>Notifications - INFAS ACADEMY</title>
+<link rel="stylesheet" href="style.css">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f6f3;color:#20372b}
-header{background:#075d3b;color:white;padding:20px}
-header h1{margin:0;font-size:23px}
-header p{margin:7px 0 0;color:#dceee3}
-main{max-width:850px;margin:25px auto;padding:15px}
-.panel{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 15px #0001}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7f5;color:#17352a}
+header{background:linear-gradient(120deg,#064b32,#078653);color:white;padding:25px 6%}
+header a{color:white;text-decoration:none}
+main{max-width:1050px;margin:auto;padding:25px 18px}
+.panel{background:white;padding:22px;border-radius:20px;box-shadow:0 9px 28px #16452a12;border:1px solid #e0eae4}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h2{color:#087443}
-button{border:0;border-radius:8px;padding:11px 14px;background:#087443;color:white;font-weight:bold;cursor:pointer}
+button{border:0;border-radius:10px;padding:11px 15px;background:#087443;color:white;font-weight:bold;cursor:pointer}
 button.secondary{background:#e7f1ea;color:#075d3b}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
 .filters button{background:#e7f1ea;color:#075d3b}
 .filters button.active{background:#087443;color:white}
-.notice{border:1px solid #e2eae4;padding:16px;border-radius:10px;margin:12px 0}
-.notice.unread{border-left:5px solid #e99a25;background:#fffdf8}
+.list{display:grid;gap:13px}
+.notice{border:1px solid #e2eae4;padding:17px;border-radius:15px;background:white}
+.notice.unread{border-left:5px solid #ed941e;background:#fffdf8}
 .notice h3{margin:0 0 8px;font-size:16px;color:#075d3b}
 .notice p{font-size:14px;line-height:1.5;color:#58685e}
 .meta{font-size:12px;color:#859087}
 .empty{text-align:center;padding:30px;color:#718078}
-footer{text-align:center;padding:20px;color:#78857d;font-size:13px}
+footer{text-align:center;padding:25px;color:#78857d;font-size:13px}
+@media(max-width:480px){.panel{padding:15px}.top{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>INFAS ACADEMY</h1>
-<p>Centre de notifications</p>
+<a href="dashboard.html">← Retour au tableau de bord</a>
+<h1>Centre de notifications</h1>
+<p>Toutes les informations importantes de ton espace.</p>
 </header>
 
 <main>
-<div class="panel">
+<section class="panel">
 <div class="top">
+<div>
 <h2>Mes notifications</h2>
+<p>Consulte les actualités et les rappels de la plateforme.</p>
+</div>
 <button class="secondary" id="readAll">Tout marquer comme lu</button>
 </div>
-
-<p>Retrouve ici les informations importantes de la plateforme.</p>
 
 <div class="filters">
 <button class="active" data-filter="all">Toutes</button>
@@ -53,38 +58,48 @@ footer{text-align:center;padding:20px;color:#78857d;font-size:13px}
 <button data-filter="document">Documents</button>
 </div>
 
-<div id="notificationList">
-<div class="notice unread" data-type="announcement">
-<h3>Bienvenue sur INFAS ACADEMY</h3>
+<div class="list" id="notificationList">
+<article class="notice unread" data-type="announcement">
+<h3>📢 Bienvenue sur INFAS ACADEMY</h3>
 <p>Découvre ton espace d'apprentissage et prépare progressivement ton parcours de formation.</p>
-<div class="meta">Annonce · Exemple de démonstration</div>
-</div>
+<div class="meta">Annonce · Démonstration</div>
+</article>
 
-<div class="notice unread" data-type="course">
-<h3>Espace formations</h3>
+<article class="notice unread" data-type="course">
+<h3>📚 Espace formations</h3>
 <p>Consulte le catalogue pour découvrir les matières et les contenus pédagogiques.</p>
-<div class="meta">Formation · Exemple de démonstration</div>
+<div class="meta">Formation · Démonstration</div>
+</article>
+
+<article class="notice" data-type="document">
+<h3>📄 Bibliothèque documentaire</h3>
+<p>Retrouve les différentes catégories de ressources pédagogiques.</p>
+<div class="meta">Document · Démonstration</div>
+</article>
+
+<article class="notice" data-type="announcement">
+<h3>🎓 Préparation aux concours</h3>
+<p>Organise tes révisions et consulte les informations officielles avant de préparer une candidature.</p>
+<div class="meta">Annonce · Démonstration</div>
+</article>
 </div>
 
-<div class="notice" data-type="document">
-<h3>Bibliothèque documentaire</h3>
-<p>Retrouve les catégories de documents dans ton espace documentaire.</p>
-<div class="meta">Document · Exemple de démonstration</div>
-</div>
-</div>
+<p class="meta" id="count" aria-live="polite"></p>
+<div class="empty" id="empty" hidden>Aucune notification dans cette catégorie.</div>
+</section>
 
-<p class="meta" id="count"></p>
-</div>
+<p class="meta" style="margin-top:20px">
+Les notifications présentées sont des exemples. Les alertes réelles seront connectées aux comptes lors d'une prochaine phase.
+</p>
 </main>
 
-<footer>
-INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.
-</footer>
+<footer>© 2026 INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.</footer>
 
 <script>
 const filters=document.querySelectorAll("[data-filter]");
 const notices=document.querySelectorAll(".notice");
 const count=document.getElementById("count");
+const empty=document.getElementById("empty");
 
 function update(filter="all"){
 let visible=0;
@@ -93,9 +108,10 @@ const show=filter==="all" ||
 (filter==="unread" && n.classList.contains("unread")) ||
 (filter!=="unread" && filter!=="all" && n.dataset.type===filter);
 n.style.display=show?"block":"none";
-if(show) visible++;
+if(show)visible++;
 });
 count.textContent=visible+" notification(s) affichée(s).";
+empty.hidden=visible!==0;
 }
 
 filters.forEach(button=>{
