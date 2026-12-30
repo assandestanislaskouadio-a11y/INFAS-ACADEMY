@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Communauté - INFAS ACADEMY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f2;color:#20372b}
+header{background:#075d3b;color:white;padding:20px}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;color:#dceee3}
+main{max-width:850px;margin:25px auto;padding:15px}
+.panel,.post{background:white;padding:20px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
+h2{color:#087443;font-size:20px}
+label{display:block;font-weight:bold;margin:13px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:8px;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+button{border:0;border-radius:8px;padding:11px 15px;background:#087443;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#065b35}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filters button{background:#e7f1ea;color:#075d3b}
+.filters button.active{background:#087443;color:white}
+.post h3{margin:0 0 8px;color:#075d3b}
+.post p{line-height:1.5;color:#53645a;white-space:pre-wrap}
+.meta{font-size:12px;color:#89938c}
+.comment-area{border-top:1px solid #e7eee9;margin-top:15px;padding-top:12px}
+.comment{font-size:14px;background:#f3f7f4;padding:9px;border-radius:7px;margin:7px 0}
+.comment-form{display:flex;gap:7px;margin-top:10px}
+.comment-form input{min-width:0;flex:1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.like{background:#edf3ef;color:#075d3b}
+.empty{text-align:center;color:#75847a;padding:25px}
+.notice{background:#fff5e5;padding:13px;border-left:4px solid #e99a25;border-radius:8px;font-size:13px;line-height:1.5}
+footer{text-align:center;padding:20px;color:#78857d;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>INFAS ACADEMY</h1>
+<p>Communauté des apprenants</p>
+</header>
+
+<main>
+
+<div class="panel">
+<h2>Bienvenue dans la communauté !</h2>
+<p>Pose tes questions, partage tes idées et échange avec les autres apprenants.</p>
+<div class="notice">Espace de démonstration : les publications et commentaires restent dans cette page et ne sont pas partagés avec d'autres utilisateurs.</div>
+</div>
+
+<div class="panel">
+<h2>Créer une publication</h2>
+<form id="postForm">
+<label for="author">Nom affiché</label>
+<input id="author" maxlength="40" placeholder="Exemple : Apprenant" required>
+
+<label for="category">Catégorie</label>
+<select id="category">
+<option value="general">Discussion générale</option>
+<option value="question">Question</option>
+<option value="study">Études et révisions</option>
+<option value="health">Santé et formation</option>
+<option value="sharing">Partage de connaissances</option>
+</select>
+
+<label for="message">Ton message</label>
+<textarea id="message" maxlength="1500" placeholder="Écris ton message ici..." required></textarea>
+
+<button type="submit" style="margin-top:12px">Publier</button>
+</form>
+</div>
+
+<div class="panel">
+<h2>Discussions récentes</h2>
+<div class="filters">
+<button class="active" data-filter="all">Toutes</button>
+<button data-filter="general">Général</button>
+<button data-filter="question">Questions</button>
+<button data-filter="study">Révisions</button>
+<button data-filter="health">Santé</button>
+<button data-filter="sharing">Partages</button>
+</div>
+<div id="feed"></div>
+</div>
+
+</main>
+
+<footer>INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.</footer>
+
+<script>
+const posts=[];
+const feed=document.getElementById("feed");
+let currentFilter="all";
+
+function categoryName(value){
+const names={
+general:"Discussion générale",
+question:"Question",
+study:"Études et révisions",
+health:"Santé et formation",
+sharing:"Partage de connaissances"
+};
+return names[value]||"Discussion";
+}
+
+function render(){
+feed.innerHTML="";
+let visible=0;
+
+posts.forEach((post,index)=>{
+if(currentFilter!=="all"&&post.category!==currentFilter)return;
+visible++;
+
+const card=document.createElement("article");
+card.className="post";
+
+const title=document.createElement("h3");
+title.textContent=post.author;
+card.appendChild(title);
+
+const meta=document.createElement("div");
+meta.className="meta";
+meta.textContent=categoryName(post.category)+" · "+post.date;
+card.appendChild(meta);
+
+const message=document.createElement("p");
+message.textContent=post.message;
+card.appendChild(message);
+
+const actions=document.createElement("div");
+actions.className="actions";
+
+const like=document.createElement("button");
+like.className="like";
+like.textContent="J'aime ("+post.likes+")";
+like.addEventListener("click",()=>{
+post.likes++;
+render();
+});
+actions.appendChild(like);
+card.appendChild(actions);
+
+const commentArea=document.createElement("div");
+commentArea.className="comment-area";
+
+const commentTitle=document.createElement("strong");
+commentTitle.textContent="Commentaires ("+post.comments.length+")";
+commentArea.appendChild(commentTitle);
+
+post.comments.forEach(comment=>{
+const line=document.createElement("div");
+line.className="comment";
+line.textContent=comment.author+" : "+comment.text;
+commentArea.appendChild(line);
+});
+
+const form=document.createElement("form");
+form.className="comment-form";
+
+const input=document.createElement("input");
+input.placeholder="Écrire un commentaire...";
+input.maxLength=500;
+input.required=true;
+
+const submit=document.createElement("button");
+submit.textContent="Envoyer";
+
+form.appendChild(input);
+form.appendChild(submit);
+form.addEventListener("submit",event=>{
+event.preventDefault();
+post.comments.push({author:"Participant",text:input.value.trim()});
+render();
+});
+
+commentArea.appendChild(form);
+card.appendChild(commentArea);
+feed.appendChild(card);
+});
+
+if(visible===0){
+feed.innerHTML='<div class="empty">Aucune publication dans cette catégorie.</div>';
+}
+}
+
+document.getElementById("postForm").addEventListener("submit",event=>{
+event.preventDefault();
+
+posts.unshift({
+author:document.getElementById("author").value.trim(),
+category:document.getElementById("category").value,
+message:document.getElementById("message").value.trim(),
+date:new Date().toLocaleDateString("fr-FR"),
+likes:0,
+comments:[]
+});
+
+event.target.reset();
+currentFilter="all";
+document.querySelectorAll("[data-filter]").forEach(button=>{
+button.classList.toggle("active",button.dataset.filter==="all");
+});
+render();
+});
+
+document.querySelectorAll("[data-filter]").forEach(button=>{
+button.addEventListener("click",()=>{
+currentFilter=button.dataset.filter;
+document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+});
+});
+
+render();
+</script>
+</body>
+</html>
