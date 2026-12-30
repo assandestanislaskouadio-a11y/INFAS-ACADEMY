@@ -1,0 +1,51 @@
+
+{
+  "platform": "INFAS ACADEMY",
+  "evaluation_system": {
+    "question_types": [
+      "QCM",
+      "QCD",
+      "VRAI_FAUX",
+      "TEXTE_A_TROUS"
+    ],
+    "difficulty_levels": [
+      "facile",
+      "moyen",
+      "difficile"
+    ],
+    "scoring": {
+      "correct_answer": 1,
+      "incorrect_answer": -1,
+      "unanswered": 0
+    },
+    "qcm": {
+      "choices": ["A", "B", "C", "D"],
+      "single_correct_answer": true
+    },
+    "qcd": {
+      "multiple_correct_answers": true,
+      "partial_scoring": "pending_decision"
+    },
+    "true_false": {
+      "choices": ["Vrai", "Faux"]
+    },
+    "fill_in_the_blank": {
+      "automatic_correction": true
+    },
+    "corrections": {
+      "automatic": true,
+      "show_explanations": true,
+      "show_correct_answers": true
+    },
+    "history": {
+      "save_attempts": true,
+      "save_scores": true,
+      "show_progress": true
+    }
+  },
+  "security": {
+    "validate_answers_server_side": true,
+    "protect_correct_answers": true,
+    "backend_required": true
+  }
+}
