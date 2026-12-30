@@ -1,0 +1,56 @@
+
+{
+  "platform": "INFAS ACADEMY",
+  "enrollment_system": {
+    "multiple_trainings": true,
+    "one_account_required": true,
+    "automatic_progress_tracking": true,
+    "training_history": true,
+    "individual_certificates": true
+  },
+  "statuses": [
+    "non_commencee",
+    "en_cours",
+    "terminee",
+    "suspendue"
+  ],
+  "enrollment_fields": [
+    "id",
+    "user_id",
+    "training_id",
+    "training_name",
+    "enrollment_date",
+    "status",
+    "progress_percentage",
+    "last_activity",
+    "completion_date"
+  ],
+  "progress_rules": {
+    "initial_progress": 0,
+    "minimum_progress": 0,
+    "maximum_progress": 100,
+    "completed_training_progress": 100,
+    "independent_progress_per_training": true
+  },
+  "user_dashboard": {
+    "show_active_trainings": true,
+    "show_completed_trainings": true,
+    "show_progress": true,
+    "show_training_history": true,
+    "show_recommended_trainings": true
+  },
+  "certificates": {
+    "enabled": true,
+    "unique_certificate_id": true,
+    "downloadable_pdf": true,
+    "online_verification": true,
+    "official_recognition_not_assumed": true
+  },
+  "security": {
+    "user_can_view_own_enrollments": true,
+    "user_can_modify_own_progress": false,
+    "administrator_management": true,
+    "server_side_validation_required": true
+  },
+  "backend_required": true
+}
