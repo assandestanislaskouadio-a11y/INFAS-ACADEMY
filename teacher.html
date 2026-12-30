@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace enseignant - INFAS ACADEMY</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#f3f6f4;
+ color:#18352a;
+}
+header{
+ background:#075b3b;
+ color:white;
+ padding:20px;
+}
+header h1{font-size:23px;margin-bottom:6px}
+header p{font-size:13px;color:#e5eee8}
+.container{max-width:1100px;margin:auto;padding:20px}
+.welcome{
+ background:linear-gradient(120deg,#075b3b,#168454);
+ color:white;padding:24px;border-radius:15px;
+ margin-bottom:20px;
+}
+.welcome h2{margin-bottom:9px}
+.welcome p{line-height:1.5;font-size:14px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-bottom:22px;
+}
+.stat{
+ background:white;padding:17px;border-radius:12px;
+ text-align:center;box-shadow:0 2px 8px #0000000c;
+}
+.stat strong{display:block;font-size:23px;color:#087344}
+.stat span{font-size:12px;color:#65736b}
+h2.section{font-size:19px;margin:25px 0 13px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+.card{
+ background:white;padding:18px;border-radius:13px;
+ border:1px solid #e4ebe6;
+}
+.card .emoji{font-size:25px;margin-bottom:10px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{font-size:13px;color:#66746b;line-height:1.5}
+.card a{
+ display:inline-block;margin-top:13px;
+ color:#087344;text-decoration:none;font-weight:bold;
+ font-size:13px;
+}
+.notice{
+ background:#fff4e6;border-left:4px solid #ed8b24;
+ padding:15px;border-radius:8px;margin-top:22px;
+ font-size:13px;line-height:1.5;
+}
+.back{
+ display:inline-block;margin-top:22px;
+ background:#075b3b;color:white;
+ padding:12px 18px;border-radius:8px;
+ text-decoration:none;font-size:14px;
+}
+footer{text-align:center;padding:25px;color:#78847d;font-size:12px}
+@media(max-width:520px){
+ .stats{grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>INFAS ACADEMY</h1>
+ <p>Espace enseignant</p>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+ <h2>Bienvenue dans ton espace enseignant !</h2>
+ <p>
+ Prépare tes cours, organise les évaluations et accompagne
+ les apprenants dans leur progression.
+ </p>
+</section>
+
+<section class="stats">
+ <div class="stat">
+  <strong>0</strong>
+  <span>Cours publiés</span>
+ </div>
+ <div class="stat">
+  <strong>0</strong>
+  <span>Exercices créés</span>
+ </div>
+ <div class="stat">
+  <strong>0</strong>
+  <span>Apprenants</span>
+ </div>
+</section>
+
+<h2 class="section">Gestion pédagogique</h2>
+
+<section class="grid">
+
+<div class="card">
+ <div class="emoji">📚</div>
+ <h3>Mes cours</h3>
+ <p>Préparer et organiser les cours et les supports pédagogiques.</p>
+ <a href="courses.html">Consulter les cours →</a>
+</div>
+
+<div class="card">
+ <div class="emoji">📝</div>
+ <h3>QCM et exercices</h3>
+ <p>Préparer des questionnaires, exercices et corrections.</p>
+ <a href="exercises.html">Voir les exercices →</a>
+</div>
+
+<div class="card">
+ <div class="emoji">📄</div>
+ <h3>Documents pédagogiques</h3>
+ <p>Consulter les documents et supports de formation.</p>
+ <a href="documents.html">Voir les documents →</a>
+</div>
+
+<div class="card">
+ <div class="emoji">🎓</div>
+ <h3>Examens et évaluations</h3>
+ <p>Consulter les espaces de préparation aux examens.</p>
+ <a href="exams.html">Voir les examens →</a>
+</div>
+
+<div class="card">
+ <div class="emoji">👨‍🎓</div>
+ <h3>Suivi des apprenants</h3>
+ <p>Consulter les espaces de progression des apprenants.</p>
+ <a href="progress.html">Voir la progression →</a>
+</div>
+
+<div class="card">
+ <div class="emoji">📅</div>
+ <h3>Organisation des cours</h3>
+ <p>Préparer et organiser les séances pédagogiques.</p>
+ <a href="calendar.html">Ouvrir le calendrier →</a>
+</div>
+
+<div class="card">
+ <div class="emoji">💬</div>
+ <h3>Communication</h3>
+ <p>Accéder à l'espace de discussion de la communauté.</p>
+ <a href="community.html">Accéder aux discussions →</a>
+</div>
+
+<div class="card">
+ <div class="emoji">🔔</div>
+ <h3>Notifications</h3>
+ <p>Consulter les informations et annonces de la plateforme.</p>
+ <a href="notifications.html">Voir les notifications →</a>
+</div>
+
+</section>
+
+<div class="notice">
+ <strong>Information importante :</strong><br>
+ Cette page est actuellement une interface de démonstration.
+ La création réelle des cours, la gestion des apprenants et les
+ autorisations des enseignants seront activées avec le système
+ de base de données et les permissions sécurisées.
+</div>
+
+<a class="back" href="dashboard.html">← Retour au tableau de bord</a>
+
+</main>
+
+<footer>
+ INFAS ACADEMY · Apprendre aujourd'hui, réussir demain
+ <br><br>
+ Fondateur : Kouadio Assandé Stanislas
+</footer>
+
+</body>
+</html>
