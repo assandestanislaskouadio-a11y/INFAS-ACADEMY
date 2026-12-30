@@ -4,96 +4,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075b3b">
 <title>Ma progression - INFAS ACADEMY</title>
+<link rel="stylesheet" href="style.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f7f5;color:#17352a}
-header{background:#075b3b;color:white;padding:22px 18px}
+header{background:linear-gradient(120deg,#064b32,#078653);color:white;padding:25px 6%}
 header a{color:white;text-decoration:none}
-main{max-width:950px;margin:auto;padding:22px 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-.card{background:white;padding:20px;border-radius:14px;border:1px solid #e0eae4}
-.card h2{font-size:18px;color:#075b3b}
-.number{font-size:30px;font-weight:bold;color:#075b3b}
-.bar{height:10px;background:#e5ece8;border-radius:20px;overflow:hidden}
-.fill{height:100%;width:0;background:#ed941e}
-.notice{background:#fff5df;border-left:4px solid #ed941e;padding:14px;border-radius:8px;margin:20px 0}
+main{max-width:1200px;margin:auto;padding:28px 18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:white;padding:21px;border-radius:19px;border:1px solid #e0eae4;box-shadow:0 8px 25px rgba(20,65,42,.06);animation:appear .5s ease both}
+.card h2{font-size:17px;color:#075b3b}
+.number{font-size:32px;font-weight:bold;color:#087347;margin:12px 0}
+.card p{color:#687970;line-height:1.5;font-size:14px}
+.section-title{margin-top:32px}
+.bar{height:11px;background:#e5ece8;border-radius:20px;overflow:hidden;margin-top:12px}
+.fill{height:100%;width:var(--progress);background:linear-gradient(90deg,#087347,#ed941e);border-radius:20px}
+.subject-value{font-weight:bold;color:#087347}
+.notice{background:#fff5df;border-left:4px solid #ed941e;padding:17px;border-radius:10px;margin:25px 0;line-height:1.6}
+.history{background:white;padding:20px;border-radius:18px;border:1px solid #e0eae4}
+.empty{text-align:center;padding:25px;color:#75847b}
 footer{text-align:center;padding:25px;color:#718078}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.card{padding:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
 <a href="dashboard.html">← Retour au tableau de bord</a>
 <h1>Ma progression</h1>
-<p>Observe tes progrès et organise tes révisions.</p>
+<p>Observe tes progrès et construis ta réussite.</p>
 </header>
 
 <main>
 <h2>Vue générale</h2>
+<p style="color:#687970">Retrouve ici les indicateurs de ton apprentissage.</p>
 
-<div class="grid">
-<div class="card">
-<h2>Exercices réalisés</h2>
+<section class="grid">
+<article class="card">
+<h2>📘 Exercices réalisés</h2>
 <div class="number">0</div>
 <p>Nombre total d'exercices terminés.</p>
-</div>
-
-<div class="card">
-<h2>Examens terminés</h2>
+</article>
+<article class="card">
+<h2>📝 Examens terminés</h2>
 <div class="number">0</div>
 <p>Nombre de simulations terminées.</p>
-</div>
-
-<div class="card">
-<h2>Score moyen</h2>
+</article>
+<article class="card">
+<h2>🎯 Score moyen</h2>
 <div class="number">0 %</div>
 <p>Moyenne de tes évaluations.</p>
-</div>
-</div>
+</article>
+<article class="card">
+<h2>📚 Cours suivis</h2>
+<div class="number">0</div>
+<p>Formations commencées.</p>
+</article>
+<article class="card">
+<h2>🏆 Objectifs atteints</h2>
+<div class="number">0</div>
+<p>Objectifs d'apprentissage validés.</p>
+</article>
+<article class="card">
+<h2>🔥 Régularité</h2>
+<div class="number">0 jour</div>
+<p>Suivi de tes journées d'apprentissage.</p>
+</article>
+</section>
 
-<h2 style="margin-top:28px">Progression par matière</h2>
-
-<div class="grid">
-<div class="card">
+<h2 class="section-title">Progression par matière</h2>
+<section class="grid">
+<article class="card">
 <h2>Biologie</h2>
-<p>Progression : 0 %</p>
-<div class="bar"><div class="fill"></div></div>
-</div>
-
-<div class="card">
+<p>Progression : <span class="subject-value">0 %</span></p>
+<div class="bar"><div class="fill" style="--progress:0%"></div></div>
+</article>
+<article class="card">
 <h2>Anatomie</h2>
-<p>Progression : 0 %</p>
-<div class="bar"><div class="fill"></div></div>
-</div>
-
-<div class="card">
+<p>Progression : <span class="subject-value">0 %</span></p>
+<div class="bar"><div class="fill" style="--progress:0%"></div></div>
+</article>
+<article class="card">
 <h2>Physiologie</h2>
-<p>Progression : 0 %</p>
-<div class="bar"><div class="fill"></div></div>
-</div>
-
-<div class="card">
+<p>Progression : <span class="subject-value">0 %</span></p>
+<div class="bar"><div class="fill" style="--progress:0%"></div></div>
+</article>
+<article class="card">
 <h2>Mathématiques</h2>
-<p>Progression : 0 %</p>
-<div class="bar"><div class="fill"></div></div>
-</div>
-</div>
+<p>Progression : <span class="subject-value">0 %</span></p>
+<div class="bar"><div class="fill" style="--progress:0%"></div></div>
+</article>
+<article class="card">
+<h2>Informatique</h2>
+<p>Progression : <span class="subject-value">0 %</span></p>
+<div class="bar"><div class="fill" style="--progress:0%"></div></div>
+</article>
+<article class="card">
+<h2>Sciences générales</h2>
+<p>Progression : <span class="subject-value">0 %</span></p>
+<div class="bar"><div class="fill" style="--progress:0%"></div></div>
+</article>
+</section>
 
 <div class="notice">
-<strong>Ton objectif :</strong>
-<p>Travaille régulièrement, révise les matières difficiles et suis tes résultats.</p>
+<strong>💡 Conseil :</strong>
+<p>Travaille régulièrement, révise les notions difficiles et consulte tes corrections pour progresser.</p>
 </div>
 
 <h2>Historique des évaluations</h2>
-<div class="card">
-<p>Aucune évaluation enregistrée pour le moment.</p>
+<div class="history">
+<div class="empty">
+<p>📋</p>
+<strong>Aucune évaluation enregistrée pour le moment.</strong>
+<p>Tes résultats apparaîtront ici lorsque les évaluations seront disponibles.</p>
+</div>
 </div>
 
-<p style="color:#718078;margin-top:25px">
-Les chiffres affichés sont des valeurs de démonstration. Les statistiques réelles seront calculées lorsque les exercices et examens seront connectés à une base de données.
+<p style="color:#718078;font-size:13px;margin-top:24px">
+Les valeurs affichées sont des exemples de démonstration. Les statistiques réelles seront calculées après la connexion des évaluations et des comptes à une base de données.
 </p>
 </main>
 
-<footer>© 2026 INFAS ACADEMY</footer>
+<footer>© 2026 INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.</footer>
 </body>
 </html>
