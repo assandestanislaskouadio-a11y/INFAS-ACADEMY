@@ -1,0 +1,52 @@
+{
+  "platform": "INFAS ACADEMY",
+  "community": {
+    "features": {
+      "create_posts": true,
+      "comment_posts": true,
+      "like_posts": true,
+      "share_learning_ideas": true,
+      "discussion_groups": true,
+      "groups_by_training": true,
+      "share_authorized_documents": true,
+      "report_content": true
+    },
+    "moderation": {
+      "admin_moderation": true,
+      "teacher_moderation_with_permission": true,
+      "remove_inappropriate_content": true,
+      "suspend_accounts": true,
+      "report_review": true
+    },
+    "privacy": {
+      "protect_personal_information": true,
+      "control_profile_visibility": true,
+      "respect_document_permissions": true
+    }
+  },
+  "teacher_space": {
+    "features": {
+      "create_courses": true,
+      "edit_courses": true,
+      "publish_courses_after_validation": true,
+      "add_documents": true,
+      "create_qcm": true,
+      "create_exams": true,
+      "correct_exercises": true,
+      "create_learning_groups": true,
+      "follow_student_progress": true,
+      "communicate_with_learners": true
+    },
+    "permissions": {
+      "teacher_access_requires_admin_approval": true,
+      "limit_access_to_assigned_groups": true,
+      "admin_can_revoke_permissions": true
+    }
+  },
+  "technical_requirements": {
+    "database_required": true,
+    "user_authentication_required": true,
+    "moderation_backend_required": true,
+    "file_storage_required": true
+  }
+}
