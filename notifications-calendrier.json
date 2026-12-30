@@ -1,0 +1,51 @@
+{
+  "platform": "INFAS ACADEMY",
+  "notifications": {
+    "types": [
+      "nouveau_cours",
+      "nouveau_document",
+      "nouveau_qcm",
+      "resultat_examen",
+      "rappel_revision",
+      "annonce_administration",
+      "alerte_importante"
+    ],
+    "channels": {
+      "in_app": true,
+      "push_notifications": true,
+      "email": true
+    },
+    "preferences": {
+      "enable_or_disable_categories": true,
+      "configure_reminders": true
+    },
+    "history": true
+  },
+  "revision_calendar": {
+    "views": ["daily", "weekly", "monthly"],
+    "features": {
+      "create_revision_sessions": true,
+      "edit_sessions": true,
+      "delete_sessions": true,
+      "complete_sessions": true,
+      "set_subject": true,
+      "set_date_and_time": true,
+      "set_duration": true,
+      "set_learning_goal": true,
+      "daily_goals": true,
+      "weekly_goals": true,
+      "monthly_goals": true,
+      "revision_reminders": true
+    },
+    "adaptation": {
+      "recommend_sessions_based_on_progress": true,
+      "identify_subjects_to_review": true
+    }
+  },
+  "technical_requirements": {
+    "database_required": true,
+    "notification_service_required": true,
+    "scheduled_tasks_required": true,
+    "user_preferences_storage_required": true
+  }
+}
