@@ -1,0 +1,75 @@
+
+{
+  "platform": "INFAS ACADEMY",
+  "pedagogical_structure": {
+    "levels_per_training": 7,
+    "modules_per_level": "variable",
+    "lessons_per_module": "variable",
+    "courses_per_lesson": "variable",
+    "learning_order": "progressive"
+  },
+  "content_types": [
+    "cours_ecrit",
+    "illustration",
+    "schema",
+    "document_pdf",
+    "video",
+    "fiche_revision",
+    "exercice",
+    "evaluation",
+    "projet_pratique"
+  ],
+  "level_structure": [
+    {
+      "level": 1,
+      "name": "Initiation",
+      "description": "Découverte des notions fondamentales."
+    },
+    {
+      "level": 2,
+      "name": "Débutant",
+      "description": "Acquisition des premières compétences."
+    },
+    {
+      "level": 3,
+      "name": "Intermédiaire 1",
+      "description": "Approfondissement des connaissances."
+    },
+    {
+      "level": 4,
+      "name": "Intermédiaire 2",
+      "description": "Développement des compétences pratiques."
+    },
+    {
+      "level": 5,
+      "name": "Avancé 1",
+      "description": "Maîtrise de notions plus complexes."
+    },
+    {
+      "level": 6,
+      "name": "Avancé 2",
+      "description": "Résolution de problèmes complexes."
+    },
+    {
+      "level": 7,
+      "name": "Expert",
+      "description": "Approfondissement et projets de synthèse."
+    }
+  ],
+  "lesson_features": {
+    "written_content": true,
+    "illustrations": true,
+    "downloadable_documents": true,
+    "exercises": true,
+    "corrections": true,
+    "completion_tracking": true
+  },
+  "content_management": {
+    "administrator_can_add": true,
+    "administrator_can_edit": true,
+    "administrator_can_delete": true,
+    "teacher_content_requires_authorization": true,
+    "publication_requires_validation": true
+  },
+  "backend_required": true
+}
