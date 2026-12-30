@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendrier de révision - INFAS ACADEMY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f2;color:#20372b}
+header{background:#075d3b;color:white;padding:20px}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;color:#dceee3}
+main{max-width:950px;margin:25px auto;padding:15px}
+.panel{background:white;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 3px 15px #0001}
+h2{color:#087443;font-size:20px}
+label{display:block;font-weight:bold;margin:12px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:8px;font-size:15px}
+button{padding:12px 15px;background:#087443;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#065b35}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.task{border:1px solid #e0e9e2;border-left:5px solid #087443;border-radius:9px;padding:15px;margin:12px 0}
+.task.done{opacity:.6;background:#f0f6f1}
+.task.done h3{text-decoration:line-through}
+.task h3{margin:0 0 8px;font-size:16px}
+.task p{font-size:14px;color:#68766e}
+.task-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.delete{background:#a33c32}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#edf5ef;padding:15px;border-radius:9px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#087443}
+.empty{text-align:center;color:#7c8980;padding:20px}
+footer{text-align:center;padding:20px;color:#78857d;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>INFAS ACADEMY</h1>
+<p>Mon calendrier de révision</p>
+</header>
+
+<main>
+
+<div class="panel">
+<h2>Mes objectifs</h2>
+<div class="stats">
+<div class="stat"><strong id="total">0</strong>Tâches</div>
+<div class="stat"><strong id="completed">0</strong>Terminées</div>
+<div class="stat"><strong id="remaining">0</strong>À faire</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Ajouter une séance de révision</h2>
+<form id="taskForm">
+<label for="subject">Matière</label>
+<input id="subject" placeholder="Exemple : Anatomie" required>
+
+<div class="form-grid">
+<div>
+<label for="date">Date</label>
+<input id="date" type="date" required>
+</div>
+<div>
+<label for="time">Heure</label>
+<input id="time" type="time" required>
+</div>
+<div>
+<label for="duration">Durée</label>
+<select id="duration">
+<option>30 minutes</option>
+<option>1 heure</option>
+<option>1 h 30</option>
+<option>2 heures</option>
+<option>3 heures</option>
+</select>
+</div>
+</div>
+
+<label for="goal">Objectif de la séance</label>
+<textarea id="goal" placeholder="Que souhaites-tu apprendre ?" rows="3"></textarea>
+
+<button type="submit" style="margin-top:15px">Ajouter au calendrier</button>
+</form>
+</div>
+
+<div class="panel">
+<h2>Mes séances programmées</h2>
+<div class="form-grid">
+<div>
+<label for="filterDate">Filtrer par date</label>
+<input id="filterDate" type="date">
+</div>
+<div>
+<label for="filterStatus">État</label>
+<select id="filterStatus">
+<option value="all">Toutes les séances</option>
+<option value="todo">À faire</option>
+<option value="done">Terminées</option>
+</select>
+</div>
+</div>
+
+<div id="taskList"></div>
+</div>
+
+</main>
+
+<footer>
+INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.
+</footer>
+
+<script>
+const form=document.getElementById("taskForm");
+const list=document.getElementById("taskList");
+const tasks=[];
+const dateInput=document.getElementById("date");
+
+function today(){
+const d=new Date();
+const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);
+return local.toISOString().slice(0,10);
+}
+dateInput.min=today();
+
+function update(){
+const dateFilter=document.getElementById("filterDate").value;
+const status=document.getElementById("filterStatus").value;
+list.innerHTML="";
+let visible=0;
+
+tasks.forEach((task,index)=>{
+if(dateFilter && task.date!==dateFilter)return;
+if(status==="todo" && task.done)return;
+if(status==="done" && !task.done)return;
+visible++;
+
+const div=document.createElement("div");
+div.className="task"+(task.done?" done":"");
+
+const title=document.createElement("h3");
+title.textContent=task.subject;
+div.appendChild(title);
+
+const info=document.createElement("p");
+info.textContent=task.date+" à "+task.time+" · "+task.duration;
+div.appendChild(info);
+
+if(task.goal){
+const goal=document.createElement("p");
+goal.textContent="Objectif : "+task.goal;
+div.appendChild(goal);
+}
+
+const actions=document.createElement("div");
+actions.className="task-actions";
+
+const toggle=document.createElement("button");
+toggle.textContent=task.done?"Annuler":"Terminer";
+toggle.addEventListener("click",()=>{
+task.done=!task.done;
+update();
+});
+actions.appendChild(toggle);
+
+const remove=document.createElement("button");
+remove.textContent="Supprimer";
+remove.className="delete";
+remove.addEventListener("click",()=>{
+tasks.splice(index,1);
+update();
+});
+actions.appendChild(remove);
+
+div.appendChild(actions);
+list.appendChild(div);
+});
+
+if(visible===0){
+list.innerHTML='<div class="empty">Aucune séance trouvée.</div>';
+}
+
+document.getElementById("total").textContent=tasks.length;
+document.getElementById("completed").textContent=tasks.filter(t=>t.done).length;
+document.getElementById("remaining").textContent=tasks.filter(t=>!t.done).length;
+}
+
+form.addEventListener("submit",e=>{
+e.preventDefault();
+tasks.push({
+subject:document.getElementById("subject").value.trim(),
+date:dateInput.value,
+time:document.getElementById("time").value,
+duration:document.getElementById("duration").value,
+goal:document.getElementById("goal").value.trim(),
+done:false
+});
+form.reset();
+dateInput.min=today();
+update();
+});
+
+document.getElementById("filterDate").addEventListener("change",update);
+document.getElementById("filterStatus").addEventListener("change",update);
+
+update();
+</script>
+</body>
+</html>
