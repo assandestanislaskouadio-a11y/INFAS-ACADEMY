@@ -1,0 +1,76 @@
+
+{
+  "platform": "INFAS ACADEMY",
+  "document_library": {
+    "categories": [
+      "cours",
+      "fiches_revision",
+      "annales",
+      "corrections",
+      "autres_documents"
+    ],
+    "document_fields": [
+      "id",
+      "title",
+      "description",
+      "category",
+      "file_url",
+      "file_size",
+      "date_added",
+      "author",
+      "training_id"
+    ],
+    "search": {
+      "by_title": true,
+      "by_category": true,
+      "by_keyword": true
+    },
+    "downloads": {
+      "download_enabled": true,
+      "one_download_at_a_time": true,
+      "show_progress": true,
+      "show_download_percentage": true,
+      "retry_failed_download": true,
+      "manual_deletion": true,
+      "keep_until_manual_deletion": true,
+      "download_history": true
+    },
+    "reader": {
+      "integrated_pdf_reader": true,
+      "zoom": true,
+      "page_navigation": true,
+      "text_search": true,
+      "remember_last_page": true,
+      "offline_access_for_downloaded_files": true
+    },
+    "user_library": {
+      "my_downloads": true,
+      "favorites": true,
+      "sort_by_date": true,
+      "sort_by_name": true,
+      "sort_by_size": true,
+      "sort_by_category": true,
+      "show_total_downloads": true
+    },
+    "notifications": {
+      "new_document_alerts": true,
+      "category_preferences": true
+    },
+    "sharing": {
+      "share_through_compatible_apps": true,
+      "respect_document_permissions": true
+    },
+    "administration": {
+      "add_documents": true,
+      "edit_documents": true,
+      "delete_documents": true,
+      "publish_documents": true
+    }
+  },
+  "security": {
+    "validate_file_access": true,
+    "protect_private_documents": true,
+    "backend_required": true,
+    "file_storage_required": true
+  }
+}
