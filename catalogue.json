@@ -1,0 +1,74 @@
+
+{
+  "platform": "INFAS ACADEMY",
+  "version": "1.0",
+  "languages": ["fr", "en"],
+  "training_levels": 7,
+  "categories": [
+    {
+      "id": "sante",
+      "name": "Santé et sciences médicales",
+      "active": true,
+      "courses": [
+        "Anatomie",
+        "Physiologie",
+        "Biologie",
+        "Hygiène et santé publique",
+        "Soins infirmiers"
+      ]
+    },
+    {
+      "id": "concours",
+      "name": "Préparation aux concours",
+      "active": true,
+      "courses": [
+        "Préparation INFAS",
+        "Culture générale",
+        "Mathématiques",
+        "Français",
+        "Sciences"
+      ]
+    },
+    {
+      "id": "programmation",
+      "name": "Informatique et programmation",
+      "active": true,
+      "courses": [
+        "Python",
+        "Java",
+        "C",
+        "C++",
+        "JavaScript",
+        "TypeScript",
+        "PHP",
+        "C#",
+        "Kotlin",
+        "Dart",
+        "Swift",
+        "Ruby",
+        "Go",
+        "Rust",
+        "SQL"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Design et communication digitale",
+      "active": true,
+      "courses": [
+        "Canva",
+        "Photoshop",
+        "Illustrator",
+        "Design graphique",
+        "Communication digitale"
+      ]
+    }
+  ],
+  "administration": {
+    "can_manage_categories": true,
+    "can_manage_courses": true,
+    "can_manage_languages": true,
+    "can_manage_levels": true,
+    "requires_secure_backend": true
+  }
+}
