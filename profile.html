@@ -2,127 +2,319 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mon profil - INFAS ACADEMY</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f6f3;color:#18352a;padding:20px}
-.container{max-width:650px;margin:25px auto;background:white;padding:25px;border-radius:16px;box-shadow:0 5px 20px #0001}
-h1{text-align:center;color:#087443}
-p{text-align:center;color:#68766d}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ccd8d0;border-radius:8px;font-size:15px;background:white}
-textarea{min-height:90px}
-button{width:100%;padding:14px;margin-top:22px;border:0;border-radius:9px;background:#087443;color:white;font-size:16px;font-weight:bold}
-.section{display:none;margin-top:15px;padding:15px;background:#f5faf6;border-radius:10px}
-.section h3{color:#087443}
-.notice{font-size:13px;color:#69776e;text-align:left}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087443">
+  <title>Mon profil — INFAS ACADEMY</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .profile-layout {
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .profile-avatar {
+      width: 85px;
+      height: 85px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      border: 4px solid var(--secondary);
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-section {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .profile-section:last-child {
+      border-bottom: 0;
+    }
+
+    .profile-section h2 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+    }
+
+    .profile-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .profile-fields .form-group {
+      margin: 0;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .role-section[hidden] {
+      display: none !important;
+    }
+
+    .profile-message {
+      margin-top: 15px;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .profile-card {
+        padding: 20px 16px;
+      }
+
+      .profile-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .full-width {
+        grid-column: auto;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="container">
-<h1>INFAS ACADEMY</h1>
-<p>Complète ton profil pour continuer.</p>
 
-<form id="profileForm">
-<label for="firstName">Prénom</label>
-<input id="firstName" required>
+<header class="site-header">
+  <div class="container navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">IA</span>
+      <span>INFAS ACADEMY</span>
+    </a>
+    <nav class="nav-links">
+      <a href="dashboard.html">Tableau de bord</a>
+      <a href="courses.html">Formations</a>
+      <a href="settings.html">Paramètres</a>
+    </nav>
+  </div>
+</header>
 
-<label for="lastName">Nom</label>
-<input id="lastName" required>
+<main class="profile-layout">
 
-<label for="role">Ton rôle</label>
-<select id="role" required>
-<option value="">Choisir un rôle</option>
-<option value="candidate">Candidat</option>
-<option value="student">Étudiant</option>
-<option value="health">Professionnel de santé</option>
-<option value="teacher">Enseignant</option>
-<option value="individual">Particulier</option>
-</select>
+  <div class="profile-header">
+    <div class="profile-avatar">IA</div>
+    <h1>Mon profil</h1>
+    <p class="section-description">
+      Présente-toi et renseigne les informations utiles à ton parcours.
+    </p>
+  </div>
 
-<div id="candidate" class="section">
-<h3>Informations du candidat</h3>
-<label for="series">Série du baccalauréat</label>
-<select id="series">
-<option value="">Choisir</option>
-<option>A</option><option>C</option><option>D</option>
-<option>Autre</option>
-</select>
-<label for="candidateTrack">Filière souhaitée</label>
-<input id="candidateTrack" placeholder="Ta filière souhaitée">
-</div>
+  <form class="profile-card" id="profileForm">
 
-<div id="student" class="section">
-<h3>Informations de l'étudiant</h3>
-<label for="studentTrack">Filière</label>
-<input id="studentTrack">
-<label for="year">Année d'étude</label>
-<input id="year" placeholder="Exemple : 1ère année">
-<label for="institution">Établissement</label>
-<input id="institution">
-</div>
+    <section class="profile-section">
+      <h2>Informations personnelles</h2>
 
-<div id="health" class="section">
-<h3>Professionnel de santé</h3>
-<label for="profession">Profession</label>
-<input id="profession">
-<label for="specialty">Spécialité</label>
-<input id="specialty">
-<label for="healthInstitution">Établissement</label>
-<input id="healthInstitution">
-</div>
+      <div class="profile-fields">
+        <div class="form-group">
+          <label for="firstName">Prénom</label>
+          <input class="form-control" id="firstName" type="text" required>
+        </div>
 
-<div id="teacher" class="section">
-<h3>Informations de l'enseignant</h3>
-<label for="subjects">Matières enseignées</label>
-<input id="subjects">
-<label for="teacherSpecialty">Spécialité</label>
-<input id="teacherSpecialty">
-</div>
+        <div class="form-group">
+          <label for="lastName">Nom</label>
+          <input class="form-control" id="lastName" type="text" required>
+        </div>
 
-<div id="individual" class="section">
-<h3>Informations personnelles</h3>
-<label for="interests">Centres d'intérêt</label>
-<textarea id="interests"></textarea>
-<label for="personalInfo">Informations complémentaires</label>
-<textarea id="personalInfo"></textarea>
-</div>
+        <div class="form-group full-width">
+          <label for="role">Type de profil</label>
+          <select class="form-control" id="role" required>
+            <option value="">Choisir un profil</option>
+            <option value="candidat">Candidat</option>
+            <option value="etudiant">Étudiant</option>
+            <option value="professionnel_sante">Professionnel de santé</option>
+            <option value="enseignant">Enseignant</option>
+            <option value="particulier">Particulier</option>
+            <option value="administrateur">Administrateur</option>
+          </select>
+        </div>
 
-<label for="bio">Petite biographie</label>
-<textarea id="bio" placeholder="Présente-toi en quelques mots..."></textarea>
+        <div class="form-group full-width">
+          <label for="bio">Biographie</label>
+          <textarea class="form-control" id="bio" rows="4"
+            placeholder="Présente brièvement ton parcours et tes objectifs."></textarea>
+        </div>
+      </div>
+    </section>
 
-<p class="notice">Les informations saisies dans cette maquette ne sont pas enregistrées sur un serveur.</p>
-<button type="submit">Valider mon profil</button>
-</form>
-</div>
+    <section class="profile-section role-section" id="candidateFields" hidden>
+      <h2>Informations du candidat</h2>
+      <div class="profile-fields">
+        <div class="form-group">
+          <label for="series">Série du baccalauréat</label>
+          <select class="form-control" id="series">
+            <option value="">Choisir</option>
+            <option value="A">Série A</option>
+            <option value="C">Série C</option>
+            <option value="D">Série D</option>
+            <option value="autre">Autre série</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="candidateTrack">Filière visée</label>
+          <input class="form-control" id="candidateTrack" type="text"
+            placeholder="Filière souhaitée">
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-section role-section" id="studentFields" hidden>
+      <h2>Informations de l'étudiant</h2>
+      <div class="profile-fields">
+        <div class="form-group">
+          <label for="studentTrack">Filière</label>
+          <input class="form-control" id="studentTrack" type="text">
+        </div>
+        <div class="form-group">
+          <label for="studyYear">Année d'étude</label>
+          <input class="form-control" id="studyYear" type="text">
+        </div>
+        <div class="form-group full-width">
+          <label for="institution">Établissement</label>
+          <input class="form-control" id="institution" type="text">
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-section role-section" id="healthFields" hidden>
+      <h2>Informations professionnelles de santé</h2>
+      <div class="profile-fields">
+        <div class="form-group">
+          <label for="profession">Profession</label>
+          <input class="form-control" id="profession" type="text">
+        </div>
+        <div class="form-group">
+          <label for="specialty">Spécialité</label>
+          <input class="form-control" id="specialty" type="text">
+        </div>
+        <div class="form-group full-width">
+          <label for="healthInstitution">Établissement</label>
+          <input class="form-control" id="healthInstitution" type="text">
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-section role-section" id="teacherFields" hidden>
+      <h2>Informations de l'enseignant</h2>
+      <div class="profile-fields">
+        <div class="form-group">
+          <label for="subjects">Matières enseignées</label>
+          <input class="form-control" id="subjects" type="text">
+        </div>
+        <div class="form-group">
+          <label for="teacherSpecialty">Spécialité</label>
+          <input class="form-control" id="teacherSpecialty" type="text">
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-section role-section" id="individualFields" hidden>
+      <h2>Informations personnelles complémentaires</h2>
+      <div class="form-group">
+        <label for="interests">Centres d'intérêt</label>
+        <textarea class="form-control" id="interests" rows="3"></textarea>
+      </div>
+    </section>
+
+    <section class="profile-section role-section" id="adminFields" hidden>
+      <h2>Administrateur</h2>
+      <p class="section-description">
+        L'accès administrateur est réservé au fondateur et doit être
+        accordé par une procédure sécurisée. Ce choix de profil ne
+        donne aucun privilège administrateur.
+      </p>
+    </section>
+
+    <div class="profile-actions">
+      <button type="submit" class="button button-primary">
+        Enregistrer mon profil
+      </button>
+      <a href="dashboard.html" class="button"
+        style="background:var(--background);color:var(--text)">
+        Retour au tableau de bord
+      </a>
+    </div>
+
+    <div id="profileMessage" class="profile-message" hidden></div>
+
+  </form>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <strong>INFAS ACADEMY</strong>
+    <p>Apprendre aujourd'hui, réussir demain.</p>
+  </div>
+</footer>
 
 <script>
-const roleSelect = document.getElementById("role");
-const sections = document.querySelectorAll(".section");
+  const roleInput = document.getElementById("role");
 
-function updateRoleFields(){
-  const selectedRole = roleSelect.value;
+  const roleSections = {
+    candidat: "candidateFields",
+    etudiant: "studentFields",
+    professionnel_sante: "healthFields",
+    enseignant: "teacherFields",
+    particulier: "individualFields",
+    administrateur: "adminFields"
+  };
 
-  sections.forEach(section => {
-    const active = section.id === selectedRole;
-    section.style.display = active ? "block" : "none";
+  function updateRoleFields() {
+    Object.entries(roleSections).forEach(([role, sectionId]) => {
+      const section = document.getElementById(sectionId);
+      const active = roleInput.value === role;
 
-    section.querySelectorAll("input,select,textarea").forEach(field => {
-      field.disabled = !active;
-      field.required = active;
+      section.hidden = !active;
+
+      section.querySelectorAll("input, select, textarea").forEach(field => {
+        field.disabled = !active;
+      });
     });
+  }
+
+  roleInput.addEventListener("change", updateRoleFields);
+  updateRoleFields();
+
+  document.getElementById("profileForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("profileMessage");
+    message.textContent =
+      "Ton formulaire est valide. L'enregistrement réel du profil sera activé avec la base de données et l'authentification.";
+    message.hidden = false;
   });
-}
-
-roleSelect.addEventListener("change", updateRoleFields);
-updateRoleFields();
-
-document.getElementById("profileForm").addEventListener("submit", function(event){
-  event.preventDefault();
-  alert("Profil vérifié visuellement ! L'enregistrement réel sera activé lors de la connexion à la base de données.");
-});
 </script>
+
 </body>
 </html>
