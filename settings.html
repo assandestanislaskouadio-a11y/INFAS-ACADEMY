@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paramètres - INFAS ACADEMY</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6f4;color:#18352a;transition:.2s}
+header{background:#075b3b;color:white;padding:20px}
+header h1{font-size:22px;margin-bottom:5px}
+header p{font-size:13px}
+main{max-width:800px;margin:auto;padding:20px}
+.intro{margin:10px 0 20px}
+.intro h2{font-size:22px;margin-bottom:8px}
+.intro p{font-size:14px;color:#68766e;line-height:1.5}
+.section{background:white;padding:18px;border-radius:12px;margin-bottom:14px;border:1px solid #e3eae5}
+.section h3{font-size:16px;margin-bottom:7px}
+.section>p{font-size:13px;color:#718078;margin-bottom:14px;line-height:1.5}
+.setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #edf0ed}
+.setting strong{font-size:14px}
+.setting small{display:block;color:#718078;font-size:12px;margin-top:4px}
+select{padding:10px;border:1px solid #ccd8d0;border-radius:8px;background:white;color:#18352a;max-width:145px}
+input[type=checkbox]{width:19px;height:19px;accent-color:#087344}
+button,.back{border:0;background:#075b3b;color:white;padding:11px 15px;border-radius:8px;font-size:13px;cursor:pointer;text-decoration:none}
+.danger{background:#a83232}
+.note{background:#fff4e6;border-left:4px solid #ed8b24;padding:14px;border-radius:8px;font-size:12px;line-height:1.5;margin-bottom:18px}
+.back{display:inline-block;margin-top:5px}
+footer{text-align:center;padding:25px;color:#7a867e;font-size:12px}
+body.dark{background:#14231c;color:#edf5ef}
+body.dark .section,body.dark .setting{background:#20352a;border-color:#344b3d}
+body.dark .section p,body.dark .setting small{color:#b5c6ba}
+body.dark select{background:#20352a;color:white;border-color:#526b59}
+body.dark .setting{border-top-color:#344b3d}
+</style>
+</head>
+<body>
+
+<header>
+<h1>INFAS ACADEMY</h1>
+<p>Paramètres de la plateforme</p>
+</header>
+
+<main>
+<div class="intro">
+<h2>Mes paramètres</h2>
+<p>Personnalise ton expérience sur INFAS ACADEMY.</p>
+</div>
+
+<section class="section">
+<h3>🎨 Apparence</h3>
+<p>Choisis le thème d'affichage de la plateforme.</p>
+<div class="setting">
+<div><strong>Thème</strong><small>Clair, sombre ou automatique</small></div>
+<select id="theme">
+<option value="light">Clair</option>
+<option value="dark">Sombre</option>
+<option value="auto">Automatique</option>
+</select>
+</div>
+</section>
+
+<section class="section">
+<h3>🌍 Langue</h3>
+<p>Choisis la langue d'affichage souhaitée.</p>
+<div class="setting">
+<div><strong>Langue préférée</strong><small>Langue de la plateforme</small></div>
+<select id="language">
+<option value="fr">Français</option>
+<option value="en">English</option>
+</select>
+</div>
+</section>
+
+<section class="section">
+<h3>🔔 Notifications</h3>
+<p>Gère les catégories de notifications que tu souhaites recevoir.</p>
+<div class="setting">
+<div><strong>Annonces importantes</strong><small>Informations de la plateforme</small></div>
+<input type="checkbox" id="announcements" checked>
+</div>
+<div class="setting">
+<div><strong>Nouveaux cours</strong><small>Actualités pédagogiques</small></div>
+<input type="checkbox" id="courses" checked>
+</div>
+<div class="setting">
+<div><strong>Nouveaux documents</strong><small>PDF et fiches de révision</small></div>
+<input type="checkbox" id="documents" checked>
+</div>
+<div class="setting">
+<div><strong>Rappels de révision</strong><small>Rappels de ton calendrier</small></div>
+<input type="checkbox" id="reminders" checked>
+</div>
+</section>
+
+<section class="section">
+<h3>🔐 Confidentialité</h3>
+<p>Quelques préférences relatives à la visibilité de ton activité.</p>
+<div class="setting">
+<div><strong>Afficher mon profil dans la communauté</strong><small>Autoriser l'affichage de ton profil</small></div>
+<input type="checkbox" id="publicProfile" checked>
+</div>
+<div class="setting">
+<div><strong>Afficher ma progression dans le classement</strong><small>Visibilité dans les classements</small></div>
+<input type="checkbox" id="ranking" checked>
+</div>
+</section>
+
+<section class="section">
+<h3>👤 Compte</h3>
+<p>Accède aux informations de ton profil.</p>
+<a class="back" href="profile.html">Consulter mon profil</a>
+</section>
+
+<div class="note">
+<strong>À savoir :</strong> cette page est une interface de démonstration.
+Les préférences sont enregistrées localement sur cet appareil.
+La synchronisation avec un compte et la protection réelle des données
+nécessiteront un système sécurisé de comptes et de stockage.
+</div>
+
+<button id="save">Enregistrer mes paramètres</button>
+<a class="back danger" href="auth.html">Déconnexion</a>
+<a class="back" href="dashboard.html">← Tableau de bord</a>
+
+</main>
+
+<footer>
+INFAS ACADEMY<br><br>
+Apprendre aujourd'hui, réussir demain
+</footer>
+
+<script>
+const ids=[
+"theme","language","announcements","courses",
+"documents","reminders","publicProfile","ranking"
+];
+
+function applyTheme(value){
+ const dark=value==="dark"||
+ (value==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+ document.body.classList.toggle("dark",dark);
+}
+
+function loadSettings(){
+ ids.forEach(id=>{
+  const element=document.getElementById(id);
+  const saved=localStorage.getItem("infas_"+id);
+  if(saved!==null){
+   if(element.type==="checkbox")element.checked=saved==="true";
+   else element.value=saved;
+  }
+ });
+ applyTheme(document.getElementById("theme").value);
+}
+
+document.getElementById("theme").addEventListener("change",e=>{
+ applyTheme(e.target.value);
+});
+
+document.getElementById("save").addEventListener("click",()=>{
+ ids.forEach(id=>{
+  const element=document.getElementById(id);
+  const value=element.type==="checkbox"?element.checked:element.value;
+  localStorage.setItem("infas_"+id,value);
+ });
+ alert("Tes paramètres ont été enregistrés sur cet appareil.");
+});
+
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{
+ if(document.getElementById("theme").value==="auto")applyTheme("auto");
+});
+
+loadSettings();
+</script>
+</body>
+</html>
