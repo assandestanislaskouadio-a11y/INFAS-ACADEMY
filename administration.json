@@ -1,0 +1,41 @@
+{
+  "platform": "INFAS ACADEMY",
+  "administration": {
+    "users": {
+      "view_users": true,
+      "edit_user_profiles": true,
+      "suspend_accounts": true,
+      "manage_roles": true,
+      "approve_role_changes": true
+    },
+    "content": {
+      "manage_trainings": true,
+      "manage_courses": true,
+      "manage_documents": true,
+      "manage_exercises": true,
+      "manage_exams": true,
+      "validate_teacher_content": true
+    },
+    "communication": {
+      "send_notifications": true,
+      "publish_announcements": true,
+      "manage_community_reports": true
+    },
+    "statistics": {
+      "view_platform_statistics": true,
+      "view_user_activity": true,
+      "view_exam_results": true
+    },
+    "security": {
+      "administrator_invitation_only": true,
+      "administrator_role_exclusive_to_founder": true,
+      "server_side_permission_checks": true,
+      "record_administrative_actions": true
+    }
+  },
+  "technical_requirements": {
+    "secure_backend_required": true,
+    "database_required": true,
+    "audit_logs_required": true
+  }
+}
