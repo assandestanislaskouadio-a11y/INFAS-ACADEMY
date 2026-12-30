@@ -4,6 +4,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075b3b">
+<title>Examens blancs - INFAS ACADEMY</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f7f5;
+ color:#17352a;
+}
+header{
+ background:linear-gradient(120deg,#064b32,#078653);
+ color:white;
+ padding:25px 6%;
+}
+header a{color:white;text-decoration:none}
+header h1{margin:22px 0 8px}
+main{max-width:1200px;margin:auto;padding:28px 18px}
+.intro{margin-bottom:25px;color:#607268;line-height:1.6}
+.exam-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:20px;
+}
+.exam-card{
+ background:white;
+ border:1px solid #e2ebe5;
+ border-radius:20px;
+ padding:22px;
+ box-shadow:0 8px 25px rgba(20,65,42,.07);
+ transition:transform .25s,box-shadow .25s;
+ animation:appear .5s ease both;
+}
+.exam-card:hover{
+ transform:translateY(-5px);
+ box-shadow:0 14px 30px rgba(20,65,42,.12);
+}
+.exam-card h2{font-size:19px;color:#075b3b}
+.exam-card p{font-size:14px;line-height:1.6;color:#65756c}
+.tag{
+ display:inline-block;
+ background:#e7f4ec;
+ color:#087144;
+ border-radius:30px;
+ padding:7px 11px;
+ font-size:12px;
+}
+.exam-icon{
+ width:48px;height:48px;
+ display:grid;place-items:center;
+ background:#edf7f0;
+ border-radius:15px;
+ font-size:25px;
+ margin:17px 0;
+}
+.details{
+ font-size:13px;
+ color:#718078;
+ margin:15px 0;
+}
+button{
+ background:#087347;
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:12px 16px;
+ width:100%;
+ cursor:pointer;
+ font-weight:bold;
+}
+button:hover{background:#055b37}
+.notice{
+ background:#fff5df;
+ border-left:4px solid #ed941e;
+ padding:17px;
+ border-radius:10px;
+ margin-top:28px;
+ line-height:1.6;
+}
+footer{text-align:center;padding:25px;color:#718078}
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:950px){
+ .exam-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .exam-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .exam-card{padding:16px}
+}
+@media(max-width:380px){
+ .exam-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<header>
+ <a href="dashboard.html">← Retour au tableau de bord</a>
+ <h1>Examens blancs</h1>
+ <p>Entraîne-toi et prépare tes prochaines épreuves.</p>
+</header>
+
+<main>
+ <h2>Choisis ton type d'examen</h2>
+ <p class="intro">
+ Découvre plusieurs formats d'entraînement pour progresser,
+ évaluer tes connaissances et mieux préparer tes concours.
+ </p>
+
+ <section class="exam-grid">
+
+  <article class="exam-card">
+   <span class="tag">Entraînement</span>
+   <div class="exam-icon">📘</div>
+   <h2>Examen de pratique</h2>
+   <p>Teste tes connaissances avec une série de questions variées.</p>
+   <div class="details">Format : entraînement libre</div>
+   <button onclick="demo()">Commencer</button>
+  </article>
+
+  <article class="exam-card">
+   <span class="tag">Chronométré</span>
+   <div class="exam-icon">⏱️</div>
+   <h2>Examen avec temps limité</h2>
+   <p>Entraîne-toi à répondre aux questions dans un temps défini.</p>
+   <div class="details">Format : simulation chronométrée</div>
+   <button onclick="demo()">Commencer</button>
+  </article>
+
+  <article class="exam-card">
+   <span class="tag">Par filière</span>
+   <div class="exam-icon">🎓</div>
+   <h2>Examen par filière</h2>
+   <p>Oriente tes révisions vers une filière ou une spécialité.</p>
+   <div class="details">Format : contenu ciblé</div>
+   <button onclick="demo()">Choisir</button>
+  </article>
+
+  <article class="exam-card">
+   <span class="tag">Personnalisé</span>
+   <div class="exam-icon">⚙️</div>
+   <h2>Examen personnalisé</h2>
+   <p>Prépare une simulation adaptée à tes objectifs d'apprentissage.</p>
+   <div class="details">Format : configuration libre</div>
+   <button onclick="demo()">Configurer</button>
+  </article>
+
+  <article class="exam-card">
+   <span class="tag">Révision</span>
+   <div class="exam-icon">🧠</div>
+   <h2>Examen de révision</h2>
+   <p>Révise plusieurs matières dans une même simulation.</p>
+   <div class="details">Format : plusieurs matières</div>
+   <button onclick="demo()">Commencer</button>
+  </article>
+
+  <article class="exam-card">
+   <span class="tag">Progression</span>
+   <div class="exam-icon">📊</div>
+   <h2>Évaluation de niveau</h2>
+   <p>Évalue tes acquis et identifie les notions à renforcer.</p>
+   <div class="details">Format : bilan des connaissances</div>
+   <button onclick="demo()">Évaluer</button>
+  </article>
+
+  <article class="exam-card">
+   <span class="tag">Simulation</span>
+   <div class="exam-icon">🏆</div>
+   <h2>Simulation de concours</h2>
+   <p>Découvre une expérience d'entraînement proche d'un concours.</p>
+   <div class="details">Format : simulation complète</div>
+   <button onclick="demo()">Participer</button>
+  </article>
+
+  <article class="exam-card">
+   <span class="tag">Historique</span>
+   <div class="exam-icon">📋</div>
+   <h2>Mes examens précédents</h2>
+   <p>Retrouve tes résultats et consulte tes anciennes corrections.</p>
+   <div class="details">Format : suivi personnel</div>
+   <button onclick="demo()">Consulter</button>
+  </article>
+
+ </section>
+
+ <div class="notice">
+  <strong>Après chaque examen :</strong>
+  <p>
+   Tu pourras consulter ton score, les réponses correctes,
+   les explications détaillées et ton historique de progression.
+  </p>
+ </div>
+
+ <p style="color:#718078;font-size:13px;margin-top:22px">
+  Version de présentation : les examens interactifs, le chronomètre,
+  les corrections et l'historique seront activés lors du développement
+  des fonctionnalités correspondantes.
+ </p>
+</main>
+
+<footer>© 2026 INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.</footer>
+
+<script>
+function demo(){
+ alert("Cette fonctionnalité sera activée lors du développement du système d'examens.");
+}
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Examens blancs - INFAS ACADEMY</title>
 <style>
 *{box-sizing:border-box}
