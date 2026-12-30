@@ -1,0 +1,38 @@
+{
+  "platform": "INFAS ACADEMY",
+  "ai_assistant": {
+    "name": "Assistant pédagogique INFAS ACADEMY",
+    "language_support": ["fr", "en"],
+    "features": {
+      "explain_courses": true,
+      "answer_learning_questions": true,
+      "generate_qcm": true,
+      "correct_exercises": true,
+      "create_revision_plans": true,
+      "recommend_learning_resources": true,
+      "summarize_courses": true,
+      "adapt_explanations_to_level": true
+    },
+    "content_generation": {
+      "generate_questions": true,
+      "generate_explanations": true,
+      "generate_revision_sheets": true,
+      "human_validation_before_publication": true
+    },
+    "safety": {
+      "educational_purpose": true,
+      "medical_information_requires_reliable_sources": true,
+      "does_not_replace_healthcare_professionals": true,
+      "report_uncertain_answers": true
+    },
+    "privacy": {
+      "protect_user_conversations": true,
+      "do_not_publish_without_permission": true
+    }
+  },
+  "technical_requirements": {
+    "ai_service_required": true,
+    "secure_backend_required": true,
+    "api_keys_must_not_be_public": true
+  }
+}
