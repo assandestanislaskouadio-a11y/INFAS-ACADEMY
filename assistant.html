@@ -4,70 +4,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075b3b">
 <title>Assistant pédagogique - INFAS ACADEMY</title>
+<link rel="stylesheet" href="style.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f7f5;color:#17352a}
-header{background:#075b3b;color:white;padding:22px 18px}
+header{background:linear-gradient(120deg,#064b32,#078653);color:white;padding:25px 6%}
 header a{color:white;text-decoration:none}
-main{max-width:850px;margin:auto;padding:22px 16px}
-.card{background:white;padding:20px;border-radius:14px;border:1px solid #e0eae4;margin-bottom:16px}
-h2{color:#075b3b}
-textarea{width:100%;min-height:110px;padding:13px;border:1px solid #cbd9d1;border-radius:10px;font-size:15px;resize:vertical}
-button{background:#075b3b;color:white;border:0;padding:12px 18px;border-radius:9px;font-size:15px}
-.notice{background:#fff5df;border-left:4px solid #ed941e;padding:14px;border-radius:8px;margin:20px 0}
+main{max-width:1050px;margin:auto;padding:28px 18px}
+.hero{text-align:center;margin-bottom:25px}
+.hero-icon{font-size:45px}
+.hero p{color:#687970;line-height:1.6}
+.chat-card{
+ background:white;border:1px solid #e0eae4;
+ border-radius:22px;padding:22px;
+ box-shadow:0 10px 30px rgba(20,65,42,.08);
+}
+.chat-title{display:flex;align-items:center;gap:12px}
+.status{font-size:12px;color:#087347;background:#e7f4ec;padding:7px 10px;border-radius:20px}
+.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+.suggestion{
+ text-align:left;background:#f4f8f5;color:#174a32;
+ border:1px solid #e1ebe4;border-radius:13px;
+ padding:14px;cursor:pointer;font-size:14px;
+}
+.suggestion:hover{background:#e7f4ec}
+textarea{
+ width:100%;min-height:115px;padding:15px;
+ border:1px solid #cbd9d1;border-radius:13px;
+ font:inherit;resize:vertical;outline:none;
+}
+textarea:focus{border-color:#087347}
+.send{
+ margin-top:12px;background:#087347;color:white;
+ border:0;border-radius:10px;padding:13px 20px;
+ font-weight:bold;cursor:pointer;
+}
+.send:hover{background:#055b37}
+.response{
+ display:none;margin-top:20px;padding:16px;
+ background:#f4f8f5;border-radius:13px;
+ border-left:4px solid #ed941e;line-height:1.6;
+}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+.feature{
+ background:white;border:1px solid #e0eae4;
+ border-radius:17px;padding:18px;
+ box-shadow:0 7px 20px rgba(20,65,42,.05);
+}
+.feature h3{color:#075b3b;font-size:16px}
+.feature p{font-size:13px;color:#687970;line-height:1.5}
+.notice{background:#fff5df;border-left:4px solid #ed941e;padding:17px;border-radius:10px;margin-top:22px;line-height:1.6}
 footer{text-align:center;padding:25px;color:#718078}
+@media(max-width:700px){
+ .features{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:450px){
+ .features,.suggestions{grid-template-columns:1fr}
+ .chat-card{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
+
 <body>
 <header>
 <a href="dashboard.html">← Retour au tableau de bord</a>
 <h1>Assistant pédagogique</h1>
-<p>Un espace pour t'accompagner dans tes apprentissages.</p>
+<p>Ton espace d'accompagnement et d'apprentissage.</p>
 </header>
 
 <main>
-<div class="card">
-<h2>Comment puis-je t'aider ?</h2>
-<p>Tu peux préparer une question sur un cours ou un exercice.</p>
+<section class="hero">
+<div class="hero-icon">🤖</div>
+<h2>Bienvenue dans ton espace intelligent</h2>
+<p>Pose tes questions, approfondis tes connaissances et prépare tes évaluations.</p>
+</section>
 
+<section class="chat-card">
+<div class="chat-title">
+<h2>Mon assistant</h2>
+<span class="status">Interface de démonstration</span>
+</div>
+
+<p>Choisis une suggestion ou écris directement ta question.</p>
+
+<div class="suggestions">
+<button class="suggestion" onclick="suggestion('Explique-moi la biologie cellulaire.')">🧬 Expliquer un cours</button>
+<button class="suggestion" onclick="suggestion('Propose-moi un QCM de biologie.')">📝 Créer un QCM</button>
+<button class="suggestion" onclick="suggestion('Aide-moi à comprendre un exercice.')">📖 Comprendre un exercice</button>
+<button class="suggestion" onclick="suggestion('Propose-moi un programme de révision.')">📅 Organiser mes révisions</button>
+</div>
+
+<label for="question"><strong>Ta question</strong></label>
 <textarea id="question" placeholder="Écris ta question ici..."></textarea>
-<br><br>
-<button onclick="envoyer()">Envoyer ma question</button>
-</div>
 
-<div class="card">
-<h2>Ce que l'assistant pourra faire</h2>
-<ul>
-<li>Expliquer les notions difficiles.</li>
-<li>Répondre aux questions pédagogiques.</li>
-<li>Proposer des QCM d'entraînement.</li>
-<li>Corriger les exercices et expliquer les réponses.</li>
-<li>Proposer des programmes de révision.</li>
-<li>Recommander des ressources pédagogiques.</li>
-</ul>
-</div>
+<button class="send" onclick="envoyer()">Envoyer ma question →</button>
+
+<div class="response" id="response" role="status"></div>
+</section>
+
+<h2 style="margin-top:30px">Ce que l'assistant pourra faire</h2>
+
+<section class="features">
+<article class="feature">
+<h3>📚 Explications</h3>
+<p>Comprendre les notions difficiles avec des explications adaptées.</p>
+</article>
+<article class="feature">
+<h3>📝 Entraînement</h3>
+<p>Générer des QCM et exercices pour s'entraîner.</p>
+</article>
+<article class="feature">
+<h3>✅ Corrections</h3>
+<p>Comprendre les erreurs et les bonnes réponses.</p>
+</article>
+<article class="feature">
+<h3>📅 Planification</h3>
+<p>Construire des programmes de révision.</p>
+</article>
+<article class="feature">
+<h3>💡 Recommandations</h3>
+<p>Découvrir des ressources utiles pour apprendre.</p>
+</article>
+<article class="feature">
+<h3>🎓 Accompagnement</h3>
+<p>Avancer progressivement selon ses objectifs.</p>
+</article>
+</section>
 
 <div class="notice">
 <strong>Important :</strong>
-<p>Les informations médicales et scientifiques devront être vérifiées à partir de sources fiables. Cet assistant ne remplace pas un professionnel de santé.</p>
+<p>Les réponses médicales et scientifiques devront s'appuyer sur des sources fiables. L'assistant ne remplace jamais un professionnel de santé.</p>
 </div>
 
-<p style="color:#718078">
-Cette page est une maquette. L'intelligence artificielle sera connectée ultérieurement à un service sécurisé.
+<p style="color:#718078;font-size:13px;margin-top:20px">
+Cette interface est une démonstration. Aucune question n'est envoyée à une intelligence artificielle pour le moment. La connexion sécurisée sera développée dans une phase ultérieure.
 </p>
 </main>
 
-<footer>© 2026 INFAS ACADEMY</footer>
+<footer>© 2026 INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.</footer>
 
 <script>
+function suggestion(texte){
+ document.getElementById("question").value=texte;
+ document.getElementById("question").focus();
+}
+
 function envoyer(){
  const question=document.getElementById("question").value.trim();
+ const response=document.getElementById("response");
+
  if(!question){
-  alert("Écris d'abord ta question.");
+  response.style.display="block";
+  response.textContent="Écris d'abord ta question avant de continuer.";
   return;
  }
- alert("L'assistant IA sera connecté lors d'une prochaine phase. Ta question n'a pas encore été envoyée.");
+
+ response.style.display="block";
+ response.textContent="Merci pour ta question ! L'assistant IA sera connecté lors d'une prochaine phase. Ta question n'a pas été envoyée ni enregistrée.";
 }
 </script>
 </body>
