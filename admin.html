@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration - INFAS ACADEMY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f2;color:#20372b}
+header{background:#075d3b;color:white;padding:20px}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;color:#d9eee2}
+.container{max-width:1150px;margin:auto;padding:20px}
+.welcome{background:linear-gradient(120deg,#087443,#0c9b61);color:white;padding:25px;border-radius:15px;margin-bottom:20px}
+.welcome h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 12px #0000000b}
+.card h3{margin-top:0;color:#087443;font-size:17px}
+.number{font-size:28px;font-weight:bold;margin:10px 0}
+.card p{color:#68766e;font-size:14px}
+section{margin-top:25px}
+section h2{font-size:20px;color:#075d3b}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+button,.action{display:block;text-align:center;text-decoration:none;background:#087443;color:white;padding:13px;border:0;border-radius:9px;font-weight:bold;cursor:pointer;font-size:14px}
+button:hover,.action:hover{background:#065b35}
+.secondary{background:#eaf3ed;color:#075d3b}
+.secondary:hover{background:#dcece1}
+.notice{background:#fff5e5;border-left:4px solid #e99a25;padding:15px;border-radius:8px;margin-top:22px;font-size:14px;line-height:1.5}
+footer{text-align:center;padding:25px;color:#758078;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>INFAS ACADEMY</h1>
+<p>Centre de gestion et d'administration</p>
+</header>
+
+<main class="container">
+
+<div class="welcome">
+<h2>Bienvenue dans l'administration</h2>
+<p>Gère les différents espaces de la plateforme INFAS ACADEMY.</p>
+</div>
+
+<section>
+<h2>Vue générale</h2>
+<div class="grid">
+<div class="card">
+<h3>Utilisateurs</h3>
+<div class="number">0</div>
+<p>Comptes enregistrés</p>
+</div>
+<div class="card">
+<h3>Formations</h3>
+<div class="number">0</div>
+<p>Formations publiées</p>
+</div>
+<div class="card">
+<h3>Documents</h3>
+<div class="number">0</div>
+<p>Documents disponibles</p>
+</div>
+<div class="card">
+<h3>Exercices</h3>
+<div class="number">0</div>
+<p>Exercices disponibles</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Gestion pédagogique</h2>
+<div class="actions">
+<a class="action" href="courses.html">Gérer les formations</a>
+<a class="action" href="exercises.html">Gérer les exercices</a>
+<a class="action" href="documents.html">Gérer les documents</a>
+<a class="action" href="exams.html">Gérer les examens</a>
+</div>
+</section>
+
+<section>
+<h2>Gestion de la plateforme</h2>
+<div class="actions">
+<a class="action" href="dashboard.html">Espace utilisateur</a>
+<a class="action" href="profile.html">Profils</a>
+<a class="action" href="progress.html">Suivi des résultats</a>
+<a class="action" href="assistant.html">Assistant IA</a>
+</div>
+</section>
+
+<section>
+<h2>Administration générale</h2>
+<div class="grid">
+<div class="card">
+<h3>Utilisateurs et rôles</h3>
+<p>Préparation de la gestion des comptes et autorisations.</p>
+</div>
+<div class="card">
+<h3>Notifications</h3>
+<p>Préparation des annonces et informations importantes.</p>
+</div>
+<div class="card">
+<h3>Statistiques</h3>
+<p>Préparation du suivi général de la plateforme.</p>
+</div>
+<div class="card">
+<h3>Sécurité</h3>
+<p>Préparation du contrôle des accès administrateur.</p>
+</div>
+</div>
+</section>
+
+<div class="notice">
+<strong>Information importante :</strong> cette page est actuellement une interface de démonstration. Les statistiques, la gestion des comptes et les opérations administratives seront activées après la mise en place du système sécurisé de données et d'authentification.
+</div>
+
+</main>
+
+<footer>
+INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.<br>
+Fondateur : Kouadio Assandé Stanislas
+</footer>
+
+</body>
+</html>
