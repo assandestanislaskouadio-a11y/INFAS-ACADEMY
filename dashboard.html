@@ -2,134 +2,279 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#075c42">
-<title>Tableau de bord | INFAS ACADEMY</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087443">
+  <title>Mon espace — INFAS ACADEMY</title>
+  <link rel="stylesheet" href="style.css">
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f3f7f4;color:#19392b}
-header{background:#075c42;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:20px;font-weight:bold}
-.logo span{color:#ffad35}
-header a{color:white;text-decoration:none;font-size:13px}
-main{max-width:1100px;margin:auto;padding:30px 18px}
-.welcome{background:linear-gradient(120deg,#075c42,#063b30);color:white;padding:30px;border-radius:16px;margin-bottom:25px}
-.welcome h1{font-size:26px;margin-bottom:10px}
-.welcome p{color:#dcebe2;line-height:1.6}
-.section-title{font-size:20px;margin:30px 0 17px;color:#075c42}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
-.stat,.card{background:white;padding:20px;border-radius:13px;border:1px solid #e5eee8}
-.stat strong{display:block;font-size:25px;color:#075c42;margin:12px 0 5px}
-.stat span,.card p{font-size:13px;color:#718078;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.card .icon{font-size:30px;margin-bottom:13px}
-.card h3{font-size:17px;margin-bottom:9px;color:#075c42}
-.card a{display:inline-block;margin-top:15px;color:#d77d0a;text-decoration:none;font-weight:bold;font-size:13px}
-.progress{height:9px;background:#e9f0eb;border-radius:20px;margin-top:15px;overflow:hidden}
-.progress div{height:100%;width:0;background:#f39a24;border-radius:20px}
-footer{text-align:center;padding:25px;color:#819087;font-size:12px}
-</style>
+  <style>
+    .dashboard {
+      padding: 35px 0 60px;
+    }
+
+    .welcome {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 32px;
+      border-radius: 20px;
+      margin-bottom: 30px;
+    }
+
+    .welcome h1 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      color: #e8f5ee;
+      max-width: 650px;
+    }
+
+    .welcome .button {
+      margin-top: 20px;
+    }
+
+    .dashboard-heading {
+      margin: 32px 0 18px;
+    }
+
+    .dashboard-heading h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+    }
+
+    .dashboard-heading p {
+      color: var(--muted);
+    }
+
+    .stat-card {
+      text-align: center;
+    }
+
+    .stat-icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .dashboard-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 190px;
+    }
+
+    .dashboard-card .card-icon {
+      font-size: 2rem;
+    }
+
+    .dashboard-card a {
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .dashboard-note {
+      padding: 18px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 14px;
+      margin-top: 28px;
+    }
+
+    @media(max-width: 600px) {
+      .welcome {
+        padding: 24px 18px;
+      }
+
+      .dashboard {
+        padding-top: 22px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<header>
-  <div class="logo">INFAS <span>ACADEMY</span></div>
-  <a href="auth.html">Déconnexion</a>
+
+<header class="site-header">
+  <div class="container navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">IA</span>
+      <span>INFAS ACADEMY</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="dashboard.html">Accueil</a>
+      <a href="courses.html">Formations</a>
+      <a href="documents.html">Documents</a>
+      <a href="profile.html">Mon profil</a>
+      <a href="settings.html">Paramètres</a>
+    </nav>
+  </div>
 </header>
 
-<main>
+<main class="container dashboard">
+
   <section class="welcome">
-    <h1>Bienvenue sur ton espace !</h1>
+    <span class="badge">MON ESPACE D'APPRENTISSAGE</span>
+
+    <h1>Bienvenue sur ton tableau de bord !</h1>
+
     <p>
-      Apprends, entraîne-toi et prépare ton avenir avec
-      INFAS ACADEMY. Toutes les ressources sont gratuites.
+      Retrouve tes espaces de formation, tes exercices,
+      tes documents et tes outils pour progresser
+      à ton propre rythme.
+    </p>
+
+    <div class="quick-actions">
+      <a href="courses.html" class="button button-primary">
+        Explorer les formations
+      </a>
+
+      <a href="profile.html" class="button button-outline">
+        Mon profil
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="dashboard-heading">
+      <h2>Vue d'ensemble</h2>
+      <p>Indicateurs de ton espace d'apprentissage.</p>
+    </div>
+
+    <div class="card-grid">
+
+      <article class="card stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-number">0</div>
+        <p>Formations suivies</p>
+      </article>
+
+      <article class="card stat-card">
+        <div class="stat-icon">📝</div>
+        <div class="stat-number">0</div>
+        <p>Exercices réalisés</p>
+      </article>
+
+      <article class="card stat-card">
+        <div class="stat-icon">🎓</div>
+        <div class="stat-number">0</div>
+        <p>Examens effectués</p>
+      </article>
+
+      <article class="card stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-number">0</div>
+        <p>Certificats obtenus</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="dashboard-heading">
+      <h2>Mes espaces pédagogiques</h2>
+      <p>Accède rapidement aux outils de la plateforme.</p>
+    </div>
+
+    <div class="card-grid">
+
+      <article class="card dashboard-card">
+        <div class="card-icon">📖</div>
+        <h3>Mes formations</h3>
+        <p>Découvre les cours et parcours disponibles.</p>
+        <a href="courses.html">Accéder aux formations →</a>
+      </article>
+
+      <article class="card dashboard-card">
+        <div class="card-icon">✍️</div>
+        <h3>Exercices et QCM</h3>
+        <p>Entraîne-toi et approfondis tes connaissances.</p>
+        <a href="exercises.html">Faire des exercices →</a>
+      </article>
+
+      <article class="card dashboard-card">
+        <div class="card-icon">📋</div>
+        <h3>Examens blancs</h3>
+        <p>Prépare-toi avec des simulations d'évaluation.</p>
+        <a href="exams.html">Accéder aux examens →</a>
+      </article>
+
+      <article class="card dashboard-card">
+        <div class="card-icon">📂</div>
+        <h3>Bibliothèque PDF</h3>
+        <p>Consulte les cours, fiches et annales.</p>
+        <a href="documents.html">Ouvrir la bibliothèque →</a>
+      </article>
+
+      <article class="card dashboard-card">
+        <div class="card-icon">🤖</div>
+        <h3>Assistant pédagogique</h3>
+        <p>Un espace consacré à l'accompagnement pédagogique.</p>
+        <a href="assistant.html">Ouvrir l'assistant →</a>
+      </article>
+
+      <article class="card dashboard-card">
+        <div class="card-icon">📈</div>
+        <h3>Mes performances</h3>
+        <p>Retrouve ton espace de suivi et de progression.</p>
+        <a href="progress.html">Voir ma progression →</a>
+      </article>
+
+      <article class="card dashboard-card">
+        <div class="card-icon">📅</div>
+        <h3>Mon calendrier</h3>
+        <p>Organise tes séances de révision.</p>
+        <a href="calendar.html">Ouvrir le calendrier →</a>
+      </article>
+
+      <article class="card dashboard-card">
+        <div class="card-icon">👥</div>
+        <h3>Communauté</h3>
+        <p>Découvre l'espace de discussion et de partage.</p>
+        <a href="community.html">Rejoindre la communauté →</a>
+      </article>
+
+      <article class="card dashboard-card">
+        <div class="card-icon">🔔</div>
+        <h3>Notifications</h3>
+        <p>Consulte les informations et annonces.</p>
+        <a href="notifications.html">Voir les notifications →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="dashboard-note">
+    <h3>Un seul compte, plusieurs formations !</h3>
+    <p>
+      Tu pourras suivre plusieurs parcours pédagogiques
+      avec un seul compte, chacun avec son propre suivi.
     </p>
   </section>
 
-  <h2 class="section-title">Mon activité</h2>
-
-  <section class="stats">
-    <div class="stat">
-      <span>📚</span>
-      <strong>0</strong>
-      <span>Cours terminés</span>
-    </div>
-    <div class="stat">
-      <span>📝</span>
-      <strong>0</strong>
-      <span>Exercices effectués</span>
-    </div>
-    <div class="stat">
-      <span>📄</span>
-      <strong>0</strong>
-      <span>PDF téléchargés</span>
-    </div>
-    <div class="stat">
-      <span>🏆</span>
-      <strong>0</strong>
-      <span>Points obtenus</span>
-    </div>
-  </section>
-
-  <h2 class="section-title">Mon espace pédagogique</h2>
-
-  <section class="grid">
-    <article class="card">
-      <div class="icon">📚</div>
-      <h3>Mes formations</h3>
-      <p>Retrouve les cours et les matières de ton parcours.</p>
-      <a href="courses.html">Découvrir →</a>
-    </article>
-
-    <article class="card">
-      <div class="icon">📝</div>
-      <h3>Entraînements</h3>
-      <p>Teste tes connaissances avec différents exercices.</p>
-      <a href="exercises.html">S'entraîner →</a>
-    </article>
-
-    <article class="card">
-      <div class="icon">📄</div>
-      <h3>Documents PDF</h3>
-      <p>Consulte les cours, fiches et annales disponibles.</p>
-      <a href="documents.html">Consulter →</a>
-    </article>
-
-    <article class="card">
-      <div class="icon">🎯</div>
-      <h3>Examens blancs</h3>
-      <p>Prépare-toi avec des simulations d'examens.</p>
-      <a href="exams.html">Commencer →</a>
-    </article>
-
-    <article class="card">
-      <div class="icon">📊</div>
-      <h3>Ma progression</h3>
-      <p>Découvre tes résultats et tes progrès.</p>
-      <a href="progress.html">Voir mes résultats →</a>
-    </article>
-
-    <article class="card">
-      <div class="icon">🤖</div>
-      <h3>Assistant pédagogique</h3>
-      <p>Obtiens de l'aide pour comprendre tes cours.</p>
-      <a href="assistant.html">Découvrir →</a>
-    </article>
-  </section>
-
-  <h2 class="section-title">Objectif d'apprentissage</h2>
-
-  <section class="card">
-    <h3>Ma progression générale</h3>
-    <p>Ton suivi apparaîtra ici lorsque tu commenceras les activités.</p>
-    <div class="progress"><div></div></div>
-  </section>
 </main>
 
-<footer>
-  INFAS ACADEMY · Apprendre aujourd'hui, réussir demain.
+<footer class="site-footer">
+  <div class="container">
+    <strong>INFAS ACADEMY</strong>
+    <p>Apprendre aujourd'hui, réussir demain.</p>
+    <p>© 2026 INFAS ACADEMY</p>
+  </div>
 </footer>
+
 </body>
 </html>
