@@ -1,0 +1,56 @@
+
+{
+  "platform": "INFAS ACADEMY",
+  "exam_system": {
+    "exam_types": [
+      "entrainement",
+      "simulation_concours",
+      "examen_chronometre",
+      "examen_par_filiere",
+      "examen_par_matiere",
+      "examen_personnalise"
+    ],
+    "configuration": {
+      "duration_minutes": "configurable",
+      "question_count": "configurable",
+      "difficulty": [
+        "facile",
+        "moyen",
+        "difficile",
+        "mixte"
+      ],
+      "random_questions": true,
+      "random_choices": true
+    },
+    "exam_features": {
+      "countdown_timer": true,
+      "automatic_submission": true,
+      "automatic_correction": true,
+      "detailed_explanations": true,
+      "show_final_score": true,
+      "show_success_rate": true
+    },
+    "history": {
+      "save_attempts": true,
+      "save_scores": true,
+      "save_dates": true,
+      "compare_results": true
+    },
+    "user_options": {
+      "review_previous_attempts": true,
+      "view_correct_answers": true,
+      "retry_exam": true
+    },
+    "administration": {
+      "create_exams": true,
+      "edit_exams": true,
+      "delete_exams": true,
+      "publish_exams": true
+    }
+  },
+  "security": {
+    "protect_exam_answers": true,
+    "validate_submissions_server_side": true,
+    "backend_required": true
+  }
+}
