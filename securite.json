@@ -1,0 +1,48 @@
+{
+  "platform": "INFAS ACADEMY",
+  "security": {
+    "authentication": {
+      "email_password": true,
+      "google_login": true,
+      "secure_sessions": true,
+      "password_reset": true,
+      "optional_two_factor_authentication": true
+    },
+    "authorization": {
+      "role_based_access": true,
+      "server_side_permission_checks": true,
+      "administrator_invitation_only": true,
+      "founder_only_administrator": true,
+      "teacher_access_requires_approval": true
+    },
+    "data_protection": {
+      "protect_personal_information": true,
+      "secure_document_access": true,
+      "protect_user_conversations": true,
+      "encrypted_connections": true,
+      "secure_password_storage": true
+    },
+    "account_controls": {
+      "edit_profile": true,
+      "change_password": true,
+      "manage_privacy": true,
+      "request_account_deletion": true
+    },
+    "monitoring": {
+      "record_security_events": true,
+      "detect_suspicious_access": true,
+      "administrative_audit_logs": true
+    },
+    "backups": {
+      "regular_backups": true,
+      "recovery_procedure": true
+    }
+  },
+  "technical_requirements": {
+    "secure_backend_required": true,
+    "database_security_required": true,
+    "never_expose_api_keys": true,
+    "never_store_plaintext_passwords": true,
+    "privacy_policy_required": true
+  }
+}
