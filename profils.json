@@ -1,0 +1,134 @@
+
+{
+  "platform": "INFAS ACADEMY",
+  "profile_system": {
+    "one_account_per_user": true,
+    "one_primary_role_per_account": true,
+    "multiple_trainings_allowed": true,
+    "profile_editing": true,
+    "role_change_requires_admin_approval": true
+  },
+  "roles": [
+    {
+      "id": "candidat",
+      "name": "Candidat",
+      "fields": [
+        "nom",
+        "prenom",
+        "serie_baccalaureat",
+        "formation_choisie"
+      ],
+      "permissions": [
+        "consulter_cours",
+        "suivre_formations",
+        "faire_exercices",
+        "passer_examens",
+        "consulter_progression",
+        "telecharger_documents"
+      ]
+    },
+    {
+      "id": "etudiant",
+      "name": "Étudiant",
+      "fields": [
+        "nom",
+        "prenom",
+        "filiere",
+        "niveau_etude",
+        "etablissement"
+      ],
+      "permissions": [
+        "consulter_cours",
+        "suivre_formations",
+        "faire_exercices",
+        "passer_examens",
+        "consulter_progression",
+        "telecharger_documents"
+      ]
+    },
+    {
+      "id": "professionnel_sante",
+      "name": "Professionnel de santé",
+      "fields": [
+        "nom",
+        "prenom",
+        "profession",
+        "specialite",
+        "etablissement"
+      ],
+      "permissions": [
+        "consulter_cours",
+        "suivre_formations",
+        "faire_exercices",
+        "consulter_progression",
+        "telecharger_documents"
+      ]
+    },
+    {
+      "id": "enseignant",
+      "name": "Enseignant",
+      "fields": [
+        "nom",
+        "prenom",
+        "matieres_enseignees",
+        "specialite"
+      ],
+      "permissions": [
+        "consulter_cours",
+        "suivre_formations",
+        "creer_contenu_sous_autorisation",
+        "consulter_progression"
+      ]
+    },
+    {
+      "id": "particulier",
+      "name": "Particulier",
+      "fields": [
+        "nom",
+        "prenom",
+        "centres_interet",
+        "biographie"
+      ],
+      "permissions": [
+        "consulter_cours",
+        "suivre_formations",
+        "faire_exercices",
+        "consulter_progression",
+        "telecharger_documents"
+      ]
+    },
+    {
+      "id": "administrateur",
+      "name": "Administrateur",
+      "fields": [
+        "nom",
+        "prenom",
+        "fonction"
+      ],
+      "permissions": [
+        "gerer_utilisateurs",
+        "gerer_formations",
+        "gerer_categories",
+        "gerer_documents",
+        "gerer_examens",
+        "gerer_contenus",
+        "gerer_notifications",
+        "gerer_parametres"
+      ],
+      "registration": "invitation_securisee_uniquement",
+      "exclusive_founder_access": true
+    }
+  ],
+  "training_enrollment": {
+    "multiple_courses_per_user": true,
+    "independent_progress": true,
+    "individual_certificates": true,
+    "training_history": true
+  },
+  "security": {
+    "permissions_verified_server_side": true,
+    "administrator_role_cannot_be_self_assigned": true,
+    "personal_data_access_restricted": true,
+    "backend_required": true
+  }
+}
