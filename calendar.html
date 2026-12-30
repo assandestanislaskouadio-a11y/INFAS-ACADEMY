@@ -4,33 +4,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075d3b">
 <title>Calendrier de révision - INFAS ACADEMY</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f1f5f2;color:#20372b}
-header{background:#075d3b;color:white;padding:20px}
-header h1{margin:0;font-size:23px}
-header p{margin:7px 0 0;color:#dceee3}
-main{max-width:950px;margin:25px auto;padding:15px}
-.panel{background:white;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 3px 15px #0001}
-h2{color:#087443;font-size:20px}
-label{display:block;font-weight:bold;margin:12px 0 7px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:8px;font-size:15px}
-button{padding:12px 15px;background:#087443;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+header{background:linear-gradient(120deg,#064b32,#0b8050);color:white;padding:24px 5%}
+header h1{margin:0;font-size:24px}
+header p{margin:8px 0 0;color:#dceee3}
+.back{display:inline-block;margin-top:15px;color:white;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:25px auto;padding:0 16px}
+.panel{background:white;border:1px solid #e5eee7;border-radius:20px;padding:22px;margin-bottom:20px;box-shadow:0 8px 25px #173e2810}
+h2{color:#087443;font-size:19px;margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:#edf5ef;padding:18px;border-radius:15px;text-align:center}
+.stat strong{display:block;font-size:27px;color:#087443;margin-bottom:5px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:bold;margin:13px 0 7px;font-size:14px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccd8d0;border-radius:10px;font-size:15px;background:#fff;color:#20372b}
+textarea{resize:vertical}
+button{padding:12px 16px;background:#087443;color:white;border:0;border-radius:10px;font-weight:bold;cursor:pointer}
 button:hover{background:#065b35}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.task{border:1px solid #e0e9e2;border-left:5px solid #087443;border-radius:9px;padding:15px;margin:12px 0}
-.task.done{opacity:.6;background:#f0f6f1}
+.task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.task{border:1px solid #e0e9e2;border-left:5px solid #087443;border-radius:15px;padding:17px;box-shadow:0 5px 16px #00000008}
+.task.done{opacity:.7;background:#f0f6f1}
 .task.done h3{text-decoration:line-through}
-.task h3{margin:0 0 8px;font-size:16px}
-.task p{font-size:14px;color:#68766e}
-.task-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.task h3{margin:0 0 9px;font-size:17px}
+.task p{font-size:14px;color:#68766e;line-height:1.5}
+.task-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
 .delete{background:#a33c32}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#edf5ef;padding:15px;border-radius:9px;text-align:center}
-.stat strong{display:block;font-size:25px;color:#087443}
-.empty{text-align:center;color:#7c8980;padding:20px}
-footer{text-align:center;padding:20px;color:#78857d;font-size:13px}
+.empty{text-align:center;color:#7c8980;padding:25px;grid-column:1/-1}
+.note{font-size:13px;color:#718077;line-height:1.5}
+footer{text-align:center;padding:25px;color:#78857d;font-size:13px}
+@media(max-width:750px){
+.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.task-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:500px){
+header{padding:20px 16px}
+main{padding:0 12px}
+.panel{padding:17px;border-radius:16px}
+.stats{gap:8px}
+.stat{padding:13px 5px}
+.stat strong{font-size:22px}
+.form-grid,.task-list{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+.panel,.task{animation:appear .35s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+}
 </style>
 </head>
 <body>
@@ -38,20 +60,20 @@ footer{text-align:center;padding:20px;color:#78857d;font-size:13px}
 <header>
 <h1>INFAS ACADEMY</h1>
 <p>Mon calendrier de révision</p>
+<a class="back" href="dashboard.html">← Retour au tableau de bord</a>
 </header>
 
 <main>
-
-<div class="panel">
+<section class="panel">
 <h2>Mes objectifs</h2>
 <div class="stats">
 <div class="stat"><strong id="total">0</strong>Tâches</div>
 <div class="stat"><strong id="completed">0</strong>Terminées</div>
 <div class="stat"><strong id="remaining">0</strong>À faire</div>
 </div>
-</div>
+</section>
 
-<div class="panel">
+<section class="panel">
 <h2>Ajouter une séance de révision</h2>
 <form id="taskForm">
 <label for="subject">Matière</label>
@@ -80,12 +102,11 @@ footer{text-align:center;padding:20px;color:#78857d;font-size:13px}
 
 <label for="goal">Objectif de la séance</label>
 <textarea id="goal" placeholder="Que souhaites-tu apprendre ?" rows="3"></textarea>
-
 <button type="submit" style="margin-top:15px">Ajouter au calendrier</button>
 </form>
-</div>
+</section>
 
-<div class="panel">
+<section class="panel">
 <h2>Mes séances programmées</h2>
 <div class="form-grid">
 <div>
@@ -101,28 +122,41 @@ footer{text-align:center;padding:20px;color:#78857d;font-size:13px}
 </select>
 </div>
 </div>
-
-<div id="taskList"></div>
-</div>
-
+<div id="taskList" class="task-list"></div>
+<p class="note">Tes séances sont enregistrées localement sur cet appareil. Elles ne sont pas encore synchronisées avec un compte INFAS ACADEMY.</p>
+</section>
 </main>
 
-<footer>
-INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.
-</footer>
+<footer>INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.</footer>
 
 <script>
 const form=document.getElementById("taskForm");
 const list=document.getElementById("taskList");
-const tasks=[];
 const dateInput=document.getElementById("date");
+const STORAGE_KEY="infas_academy_revision_tasks";
+
+let tasks=[];
+try{
+const saved=localStorage.getItem(STORAGE_KEY);
+tasks=saved?JSON.parse(saved):[];
+if(!Array.isArray(tasks))tasks=[];
+}catch(error){tasks=[];}
 
 function today(){
 const d=new Date();
 const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);
 return local.toISOString().slice(0,10);
 }
+
 dateInput.min=today();
+
+function save(){
+try{
+localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks));
+}catch(error){
+alert("Impossible d'enregistrer les séances sur cet appareil.");
+}
+}
 
 function update(){
 const dateFilter=document.getElementById("filterDate").value;
@@ -130,13 +164,13 @@ const status=document.getElementById("filterStatus").value;
 list.innerHTML="";
 let visible=0;
 
-tasks.forEach((task,index)=>{
+tasks.forEach(task=>{
 if(dateFilter && task.date!==dateFilter)return;
 if(status==="todo" && task.done)return;
 if(status==="done" && !task.done)return;
 visible++;
 
-const div=document.createElement("div");
+const div=document.createElement("article");
 div.className="task"+(task.done?" done":"");
 
 const title=document.createElement("h3");
@@ -160,6 +194,7 @@ const toggle=document.createElement("button");
 toggle.textContent=task.done?"Annuler":"Terminer";
 toggle.addEventListener("click",()=>{
 task.done=!task.done;
+save();
 update();
 });
 actions.appendChild(toggle);
@@ -168,7 +203,8 @@ const remove=document.createElement("button");
 remove.textContent="Supprimer";
 remove.className="delete";
 remove.addEventListener("click",()=>{
-tasks.splice(index,1);
+tasks=tasks.filter(t=>t.id!==task.id);
+save();
 update();
 });
 actions.appendChild(remove);
@@ -178,7 +214,10 @@ list.appendChild(div);
 });
 
 if(visible===0){
-list.innerHTML='<div class="empty">Aucune séance trouvée.</div>';
+const empty=document.createElement("div");
+empty.className="empty";
+empty.textContent="Aucune séance trouvée.";
+list.appendChild(empty);
 }
 
 document.getElementById("total").textContent=tasks.length;
@@ -188,7 +227,9 @@ document.getElementById("remaining").textContent=tasks.filter(t=>!t.done).length
 
 form.addEventListener("submit",e=>{
 e.preventDefault();
+
 tasks.push({
+id:Date.now().toString(),
 subject:document.getElementById("subject").value.trim(),
 date:dateInput.value,
 time:document.getElementById("time").value,
@@ -196,6 +237,8 @@ duration:document.getElementById("duration").value,
 goal:document.getElementById("goal").value.trim(),
 done:false
 });
+
+save();
 form.reset();
 dateInput.min=today();
 update();
