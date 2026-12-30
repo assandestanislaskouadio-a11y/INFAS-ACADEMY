@@ -4,98 +4,420 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cours - INFAS ACADEMY</title>
+<meta name="theme-color" content="#075b3b">
+<title>Formations - INFAS ACADEMY</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7f5;color:#17352a}
-header{background:#075b3b;color:white;padding:22px 18px}
-header a{color:white;text-decoration:none}
-main{max-width:950px;margin:auto;padding:22px 16px}
-h1{margin:0 0 8px}
-.intro{color:#d9eee4}
-.search{width:100%;padding:14px;border:1px solid #cbd9d1;border-radius:10px;font-size:16px;margin:15px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:white;padding:20px;border-radius:14px;border:1px solid #e0eae4}
-.card h2{font-size:19px;color:#075b3b;margin-top:0}
-.card p{line-height:1.5;color:#53665c}
-.tag{display:inline-block;background:#e5f3eb;color:#075b3b;padding:6px 10px;border-radius:20px;font-size:12px}
-footer{text-align:center;padding:25px;color:#718078}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f7f5;
+  color: #17352a;
+}
+
+header {
+  background: linear-gradient(135deg, #064b32, #08794d);
+  color: white;
+  padding: 25px 18px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.header-content {
+  max-width: 1150px;
+  margin: auto;
+}
+
+header h1 {
+  margin: 25px 0 8px;
+  font-size: clamp(25px, 5vw, 36px);
+}
+
+header p {
+  color: #e0f1e8;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 25px 16px;
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  margin-bottom: 7px;
+}
+
+.section-heading p {
+  color: #65766d;
+  line-height: 1.5;
+}
+
+.search {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d5e1da;
+  border-radius: 13px;
+  background: white;
+  font-size: 16px;
+  outline: none;
+  margin: 12px 0 18px;
+}
+
+.search:focus {
+  border-color: #08794d;
+  box-shadow: 0 0 0 3px #08794d20;
+}
+
+.filters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.filter {
+  border: 1px solid #d6e4db;
+  background: white;
+  color: #075b3b;
+  padding: 10px 14px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.filter.active {
+  background: #075b3b;
+  color: white;
+  border-color: #075b3b;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.course-card {
+  background: white;
+  border: 1px solid #e3ece6;
+  border-radius: 19px;
+  padding: 19px;
+  box-shadow: 0 7px 22px rgba(20, 65, 43, 0.07);
+  transition: transform .25s ease, box-shadow .25s ease;
+  animation: appear .5s ease both;
+  min-width: 0;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 13px 28px rgba(20, 65, 43, 0.13);
+}
+
+.course-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #e9f5ed;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.course-card h3 {
+  font-size: 17px;
+  color: #075b3b;
+  margin: 12px 0 9px;
+}
+
+.course-card p {
+  font-size: 13px;
+  color: #64746b;
+  line-height: 1.6;
+}
+
+.tag {
+  display: inline-block;
+  background: #e8f4ec;
+  color: #08794d;
+  border-radius: 20px;
+  padding: 6px 9px;
+  font-size: 11px;
+}
+
+.course-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #08794d;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.course-link:hover {
+  text-decoration: underline;
+}
+
+.empty {
+  text-align: center;
+  color: #68786e;
+  padding: 30px 10px;
+}
+
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-top: 35px;
+}
+
+.quick-links a {
+  background: #075b3b;
+  color: white;
+  text-decoration: none;
+  padding: 16px;
+  text-align: center;
+  border-radius: 13px;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: #718078;
+  font-size: 13px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 950px) {
+  .course-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .course-card {
+    padding: 14px;
+  }
+
+  .course-card h3 {
+    font-size: 15px;
+  }
+
+  .course-card p {
+    font-size: 12px;
+  }
+
+  .quick-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 350px) {
+  .course-grid {
+    gap: 8px;
+  }
+
+  .course-card {
+    padding: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<a href="dashboard.html">← Retour au tableau de bord</a>
-<h1>Bibliothèque des cours</h1>
-<p class="intro">Apprends, révise et progresse avec INFAS ACADEMY.</p>
+  <div class="header-content">
+    <a href="dashboard.html">← Retour au tableau de bord</a>
+    <h1>Bibliothèque pédagogique</h1>
+    <p>Découvre les formations, développe tes connaissances et avance à ton rythme.</p>
+  </div>
 </header>
 
 <main>
-<h2>Explorer les cours</h2>
-<p>Retrouve ici les matières et les contenus de formation.</p>
 
-<input class="search" id="search" type="search" placeholder="Rechercher un cours...">
+  <section class="section-heading">
+    <h2>Explorer les formations</h2>
+    <p>Choisis un domaine pour découvrir les matières et les formations disponibles.</p>
+  </section>
 
-<div class="grid" id="courses">
-<article class="card">
-<span class="tag">Sciences</span>
-<h2>Biologie</h2>
-<p>Découvre les notions fondamentales de la biologie.</p>
-</article>
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="Rechercher une formation..."
+    aria-label="Rechercher une formation"
+  >
 
-<article class="card">
-<span class="tag">Sciences</span>
-<h2>Anatomie</h2>
-<p>Étudie les principales structures du corps humain.</p>
-</article>
+  <div class="filters" aria-label="Catégories">
+    <button class="filter active" data-filter="all">Tout</button>
+    <button class="filter" data-filter="infas">Préparation INFAS</button>
+    <button class="filter" data-filter="sante">Santé</button>
+    <button class="filter" data-filter="sciences">Sciences</button>
+    <button class="filter" data-filter="informatique">Informatique</button>
+    <button class="filter" data-filter="design">Design</button>
+  </div>
 
-<article class="card">
-<span class="tag">Sciences</span>
-<h2>Physiologie</h2>
-<p>Découvre le fonctionnement des organes et des systèmes.</p>
-</article>
+  <section class="course-grid" id="courses">
 
-<article class="card">
-<span class="tag">Santé</span>
-<h2>Hygiène et santé publique</h2>
-<p>Apprends les principes généraux de prévention et de santé publique.</p>
-</article>
+    <article class="course-card" data-category="infas">
+      <div class="course-icon">🎓</div>
+      <span class="tag">Préparation INFAS</span>
+      <h3>Préparation au concours INFAS</h3>
+      <p>Entraîne-toi et révise les connaissances utiles à ta préparation.</p>
+      <a class="course-link" href="exercises.html">Découvrir →</a>
+    </article>
 
-<article class="card">
-<span class="tag">Sciences</span>
-<h2>Mathématiques</h2>
-<p>Révise les notions mathématiques utiles à ta formation.</p>
-</article>
+    <article class="course-card" data-category="sciences">
+      <div class="course-icon">🧬</div>
+      <span class="tag">Sciences</span>
+      <h3>Biologie</h3>
+      <p>Découvre les notions fondamentales de la biologie.</p>
+      <a class="course-link" href="documents.html">Découvrir →</a>
+    </article>
 
-<article class="card">
-<span class="tag">Sciences</span>
-<h2>Chimie</h2>
-<p>Révise les bases de la chimie.</p>
-</article>
-</div>
+    <article class="course-card" data-category="sante">
+      <div class="course-icon">🩺</div>
+      <span class="tag">Santé</span>
+      <h3>Anatomie</h3>
+      <p>Étudie les principales structures du corps humain.</p>
+      <a class="course-link" href="documents.html">Découvrir →</a>
+    </article>
 
-<p id="empty" hidden>Aucun cours trouvé.</p>
-<p style="margin-top:25px;color:#718078">
-Les cours affichés sont des exemples de présentation. Les contenus pédagogiques vérifiés seront ajoutés ultérieurement.
-</p>
+    <article class="course-card" data-category="sante">
+      <div class="course-icon">❤️</div>
+      <span class="tag">Santé</span>
+      <h3>Physiologie</h3>
+      <p>Découvre le fonctionnement des organes et des systèmes.</p>
+      <a class="course-link" href="documents.html">Découvrir →</a>
+    </article>
+
+    <article class="course-card" data-category="sciences">
+      <div class="course-icon">🧪</div>
+      <span class="tag">Sciences</span>
+      <h3>Chimie</h3>
+      <p>Apprends les bases et les principes de la chimie.</p>
+      <a class="course-link" href="documents.html">Découvrir →</a>
+    </article>
+
+    <article class="course-card" data-category="sciences">
+      <div class="course-icon">📐</div>
+      <span class="tag">Sciences</span>
+      <h3>Mathématiques</h3>
+      <p>Renforce tes connaissances et entraîne-toi avec des exercices.</p>
+      <a class="course-link" href="exercises.html">Découvrir →</a>
+    </article>
+
+    <article class="course-card" data-category="informatique">
+      <div class="course-icon">💻</div>
+      <span class="tag">Informatique</span>
+      <h3>Programmation</h3>
+      <p>Découvre les langages et les bases du développement informatique.</p>
+      <a class="course-link" href="documents.html">Découvrir →</a>
+    </article>
+
+    <article class="course-card" data-category="design">
+      <div class="course-icon">🎨</div>
+      <span class="tag">Design numérique</span>
+      <h3>Design graphique</h3>
+      <p>Explore la création visuelle et les outils de design numérique.</p>
+      <a class="course-link" href="documents.html">Découvrir →</a>
+    </article>
+
+  </section>
+
+  <p class="empty" id="empty" hidden>
+    Aucun résultat trouvé. Essaie un autre mot ou une autre catégorie.
+  </p>
+
+  <section class="quick-links">
+    <a href="exercises.html">📝 Exercices</a>
+    <a href="documents.html">📚 Bibliothèque PDF</a>
+    <a href="dashboard.html">🏠 Tableau de bord</a>
+  </section>
+
 </main>
 
-<footer>© 2026 INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.</footer>
+<footer>
+  © 2026 INFAS ACADEMY — Apprendre aujourd'hui, réussir demain.
+</footer>
 
 <script>
-const search=document.getElementById("search");
-const cards=[...document.querySelectorAll(".card")];
-const empty=document.getElementById("empty");
+const search = document.getElementById("search");
+const cards = [...document.querySelectorAll(".course-card")];
+const filters = [...document.querySelectorAll(".filter")];
+const empty = document.getElementById("empty");
 
-search.addEventListener("input",()=>{
- const term=search.value.toLowerCase().trim();
- let visible=0;
- cards.forEach(card=>{
-  const match=card.innerText.toLowerCase().includes(term);
-  card.hidden=!match;
-  if(match) visible++;
- });
- empty.hidden=visible!==0;
+let selectedCategory = "all";
+
+function updateCourses() {
+  const term = search.value.toLowerCase().trim();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const matchesText = card.innerText.toLowerCase().includes(term);
+    const matchesCategory =
+      selectedCategory === "all" ||
+      card.dataset.category === selectedCategory;
+
+    const show = matchesText && matchesCategory;
+    card.hidden = !show;
+
+    if (show) visible++;
+  });
+
+  empty.hidden = visible !== 0;
+}
+
+search.addEventListener("input", updateCourses);
+
+filters.forEach(button => {
+  button.addEventListener("click", () => {
+    selectedCategory = button.dataset.filter;
+
+    filters.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    updateCourses();
+  });
 });
 </script>
+
 </body>
 </html>
