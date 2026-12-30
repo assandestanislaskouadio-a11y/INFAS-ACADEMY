@@ -1,0 +1,43 @@
+{
+  "platform": "INFAS ACADEMY",
+  "global_search": {
+    "searchable_content": [
+      "formations",
+      "cours",
+      "documents",
+      "pdf",
+      "concours",
+      "matieres",
+      "exercices",
+      "qcm",
+      "examens",
+      "corrections",
+      "annonces"
+    ],
+    "filters": {
+      "by_category": true,
+      "by_training": true,
+      "by_subject": true,
+      "by_document_type": true,
+      "by_level": true
+    },
+    "features": {
+      "keyword_search": true,
+      "suggestions": true,
+      "search_history": true,
+      "clear_search_history": true,
+      "voice_search_optional": true
+    },
+    "navigation": {
+      "mobile_navigation": true,
+      "desktop_navigation": true,
+      "breadcrumb_navigation": true,
+      "accessible_navigation": true
+    }
+  },
+  "technical_requirements": {
+    "search_index_required": true,
+    "database_required": true,
+    "access_permissions_required": true
+  }
+}
