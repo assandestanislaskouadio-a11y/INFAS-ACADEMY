@@ -1,0 +1,46 @@
+{
+  "platform": "INFAS ACADEMY",
+  "statistics": {
+    "personal_dashboard": {
+      "total_courses": true,
+      "active_courses": true,
+      "completed_courses": true,
+      "overall_progress": true,
+      "study_time": true,
+      "completed_exercises": true,
+      "exam_results": true
+    },
+    "performance_analysis": {
+      "scores_by_subject": true,
+      "scores_by_training": true,
+      "identify_strengths": true,
+      "identify_weaknesses": true,
+      "progress_over_time": true,
+      "learning_recommendations": true
+    },
+    "goals": {
+      "set_personal_goals": true,
+      "track_goal_progress": true,
+      "study_streaks": true
+    },
+    "rankings": {
+      "overall_ranking": true,
+      "ranking_by_training": true,
+      "daily_ranking": true,
+      "weekly_ranking": true,
+      "monthly_ranking": true,
+      "respect_user_privacy": true
+    },
+    "visualization": {
+      "charts": true,
+      "progress_indicators": true,
+      "performance_history": true
+    }
+  },
+  "technical_requirements": {
+    "database_required": true,
+    "score_calculation_required": true,
+    "statistics_processing_required": true,
+    "privacy_controls_required": true
+  }
+}
